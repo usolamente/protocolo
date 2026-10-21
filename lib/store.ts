@@ -13,6 +13,9 @@ import type {
   Activity,
   SelectedActivity,
   UserConfig,
+  IdentityData,
+  IdentityLoop,
+  MismatchAudit,
 } from "./types";
 import { toISODate } from "./utils";
 
@@ -81,6 +84,36 @@ interface ProtocolState {
   toggleHidden: (key: string) => void;
   isHidden: (key: string) => boolean;
   clearHidden: () => void;
+
+  // IDENTIDAD (narrativa, auditorías de desajuste, microprueba)
+  identity: IdentityData;
+  saveNarrative: (archetype: string, narrative: string) => void;
+  markReading: (date: string) => void;
+  restartHorizon: () => void;
+  upsertLoop: (loop: IdentityLoop) => void;
+  removeLoop: (id: string) => void;
+  logAudit: (audit: Omit<MismatchAudit, "id" | "date" | "time">) => void;
+  addProof: (text: string) => void;
+  removeProof: (id: string) => void;
+}
+
+const EMPTY_IDENTITY: IdentityData = {
+  archetype: "",
+  narrative: "",
+  startDate: null,
+  readings: {},
+  loops: [],
+  audits: [],
+  proofs: [],
+};
+
+function nowHHMM(): string {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+
+function newId(): string {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
 export const useProtocolStore = create<ProtocolState>()(
@@ -344,6 +377,7 @@ export const useProtocolStore = create<ProtocolState>()(
             mealStatus: s.mealStatus,
             config: s.config,
             hiddenItems: s.hiddenItems,
+            identity: s.identity,
           },
         };
         return JSON.stringify(payload, null, 2);
@@ -366,6 +400,9 @@ export const useProtocolStore = create<ProtocolState>()(
             mealStatus: d.mealStatus ?? state.mealStatus,
             config: d.config ?? state.config,
             hiddenItems: d.hiddenItems ?? state.hiddenItems,
+            identity: d.identity
+              ? { ...EMPTY_IDENTITY, ...d.identity }
+              : state.identity,
           }));
           return true;
         } catch {
@@ -417,6 +454,94 @@ export const useProtocolStore = create<ProtocolState>()(
       isHidden: (key) => !!get().hiddenItems[key],
 
       clearHidden: () => set(() => ({ hiddenItems: {} })),
+
+      // ── Identidad ──────────────────────────────────────
+      identity: EMPTY_IDENTITY,
+
+      saveNarrative: (archetype, narrative) =>
+        set((state) => ({
+          identity: {
+            ...state.identity,
+            archetype,
+            narrative,
+            // El horizonte de 49 días arranca con la primera narrativa guardada.
+            startDate:
+              state.identity.startDate ??
+              (narrative.trim() ? toISODate() : null),
+          },
+        })),
+
+      markReading: (date) =>
+        set((state) => {
+          const readings = { ...state.identity.readings };
+          if (readings[date]) {
+            delete readings[date];
+          } else {
+            readings[date] = true;
+          }
+          return { identity: { ...state.identity, readings } };
+        }),
+
+      restartHorizon: () =>
+        set((state) => ({
+          identity: { ...state.identity, startDate: toISODate(), readings: {} },
+        })),
+
+      upsertLoop: (loop) =>
+        set((state) => {
+          const exists = state.identity.loops.some((l) => l.id === loop.id);
+          const loops = exists
+            ? state.identity.loops.map((l) => (l.id === loop.id ? loop : l))
+            : [...state.identity.loops, { ...loop, id: loop.id || newId() }];
+          return { identity: { ...state.identity, loops } };
+        }),
+
+      removeLoop: (id) =>
+        set((state) => ({
+          identity: {
+            ...state.identity,
+            loops: state.identity.loops.filter((l) => l.id !== id),
+          },
+        })),
+
+      logAudit: (audit) =>
+        set((state) => ({
+          identity: {
+            ...state.identity,
+            audits: [
+              ...state.identity.audits,
+              { ...audit, id: newId(), date: toISODate(), time: nowHHMM() },
+            ],
+          },
+        })),
+
+      addProof: (text) =>
+        set((state) =>
+          text.trim()
+            ? {
+                identity: {
+                  ...state.identity,
+                  proofs: [
+                    ...state.identity.proofs,
+                    {
+                      id: newId(),
+                      date: toISODate(),
+                      time: nowHHMM(),
+                      text: text.trim(),
+                    },
+                  ],
+                },
+              }
+            : state,
+        ),
+
+      removeProof: (id) =>
+        set((state) => ({
+          identity: {
+            ...state.identity,
+            proofs: state.identity.proofs.filter((p) => p.id !== id),
+          },
+        })),
     }),
     {
       name: "protocolo-store-v2",

@@ -1,0 +1,752 @@
+{
+  "identity.pending": {
+    "contexto": "Estado corto",
+    "eng": "pending",
+    "cast": "pendiente",
+    "cat": "pendent"
+  },
+  "identity.eyebrow": {
+    "contexto": "Etiqueta superior del bloque de identidad",
+    "eng": "Identity",
+    "cast": "Identidad",
+    "cat": "Identitat"
+  },
+  "identity.dayOf": {
+    "contexto": "Contador del horizonte",
+    "eng": "Day {n} of 49",
+    "cast": "Día {n} de 49",
+    "cat": "Dia {n} de 49"
+  },
+  "identity.notStarted": {
+    "contexto": "Horizonte sin empezar",
+    "eng": "Not started",
+    "cast": "Sin empezar",
+    "cat": "Sense començar"
+  },
+  "identity.horizonDone": {
+    "contexto": "Horizonte terminado",
+    "eng": "49 days completed",
+    "cast": "49 días completados",
+    "cat": "49 dies completats"
+  },
+  "identity.defineTitle": {
+    "contexto": "Título si no hay narrativa",
+    "eng": "Define your target identity",
+    "cast": "Define tu identidad objetivo",
+    "cat": "Defineix la teva identitat objectiu"
+  },
+  "identity.defineText": {
+    "contexto": "Texto si no hay narrativa",
+    "eng": "Write your future-self narrative and give it a name. From then on, you'll read it every morning for 49 days.",
+    "cast": "Escribe la narrativa de tu yo futuro y ponle nombre. A partir de ahí, la leerás cada mañana durante 49 días.",
+    "cat": "Escriu la narrativa del teu jo futur i posa-li nom. A partir d'aquí, la llegiràs cada matí durant 49 dies."
+  },
+  "identity.writeCta": {
+    "contexto": "Botón que lleva a Cuidado",
+    "eng": "Write my narrative",
+    "cast": "Escribir mi narrativa",
+    "cat": "Escriure la meva narrativa"
+  },
+  "identity.readPending": {
+    "contexto": "Estado lectura pendiente",
+    "eng": "Morning reading pending",
+    "cast": "Lectura matutina pendiente",
+    "cat": "Lectura matinal pendent"
+  },
+  "identity.readDone": {
+    "contexto": "Estado lectura hecha",
+    "eng": "Read today",
+    "cast": "Leída hoy",
+    "cat": "Llegida avui"
+  },
+  "identity.readOpen": {
+    "contexto": "Abrir lectura",
+    "eng": "Read my narrative",
+    "cast": "Leer mi narrativa",
+    "cat": "Llegir la meva narrativa"
+  },
+  "identity.readHint": {
+    "contexto": "Instrucción de lectura",
+    "eng": "2–3 minutes, before checking your phone. Read it as who you already are.",
+    "cast": "2–3 minutos, antes de mirar el móvil. Léela como quien ya eres.",
+    "cat": "2–3 minuts, abans de mirar el mòbil. Llegeix-la com qui ja ets."
+  },
+  "identity.readMin": {
+    "contexto": "Temporizador de lectura",
+    "eng": "Minimum reading",
+    "cast": "Lectura mínima",
+    "cat": "Lectura mínima"
+  },
+  "identity.markRead": {
+    "contexto": "Botón marcar leída",
+    "eng": "Mark as read",
+    "cast": "Marcar como leída",
+    "cat": "Marcar com a llegida"
+  },
+  "identity.availableIn": {
+    "contexto": "Botón bloqueado",
+    "eng": "Available in {s}",
+    "cast": "Disponible en {s}",
+    "cat": "Disponible en {s}"
+  },
+  "identity.undoRead": {
+    "contexto": "Deshacer lectura",
+    "eng": "Undo",
+    "cast": "Deshacer",
+    "cat": "Desfer"
+  },
+  "identity.readings": {
+    "contexto": "Contador de lecturas",
+    "eng": "Readings",
+    "cast": "Lecturas",
+    "cat": "Lectures"
+  },
+  "identity.readStreak": {
+    "contexto": "Racha de lecturas",
+    "eng": "streak {n}",
+    "cast": "racha {n}",
+    "cat": "ratxa {n}"
+  },
+  "identity.mandatory": {
+    "contexto": "Aviso de obligatoriedad",
+    "eng": "Mandatory · it can't be hidden",
+    "cast": "Obligatoria · no se puede ocultar",
+    "cat": "Obligatòria · no es pot amagar"
+  },
+  "identity.interrupt": {
+    "contexto": "Botón auditoría",
+    "eng": "Interrupt an urge",
+    "cast": "Interrumpir un impulso",
+    "cat": "Interrompre un impuls"
+  },
+  "identity.addProof": {
+    "contexto": "Botón anotar prueba",
+    "eng": "Log a proof",
+    "cast": "Anotar prueba",
+    "cat": "Anotar prova"
+  },
+  "identity.proofPlaceholder": {
+    "contexto": "Placeholder prueba",
+    "eng": "e.g. Hit my protein goal at lunch",
+    "cast": "p. ej. Cumplí la proteína en la comida",
+    "cat": "p. ex. He complert la proteïna al dinar"
+  },
+  "identity.votesToday": {
+    "contexto": "Votos de hoy",
+    "eng": "Votes today",
+    "cast": "Votos de hoy",
+    "cat": "Vots d'avui"
+  },
+  "identity.votesTotal": {
+    "contexto": "Votos totales",
+    "eng": "Votes in the horizon",
+    "cast": "Votos en el horizonte",
+    "cat": "Vots a l'horitzó"
+  },
+  "identity.morningRow": {
+    "contexto": "Línea en la ventana matutina",
+    "eng": "Identity reading",
+    "cast": "Lectura de identidad",
+    "cat": "Lectura d'identitat"
+  },
+  "identity.careTitle": {
+    "contexto": "Título en Cuidado",
+    "eng": "Your future self",
+    "cast": "Tu yo futuro",
+    "cat": "El teu jo futur"
+  },
+  "identity.careIntro": {
+    "contexto": "Intro en Cuidado",
+    "eng": "Three pillars: a future-self narrative you read every morning, an audit to intercept the old patterns, and a ledger of micro-proofs. Belief follows evidence.",
+    "cast": "Tres pilares: una narrativa del yo futuro que lees cada mañana, una auditoría para interceptar los patrones viejos y un registro de micropruebas. La creencia sigue a la evidencia.",
+    "cat": "Tres pilars: una narrativa del jo futur que llegeixes cada matí, una auditoria per interceptar els patrons vells i un registre de microproves. La creença segueix l'evidència."
+  },
+  "identity.phase1": {
+    "contexto": "Fase 1",
+    "eng": "Phase 1 · Calibrate the target",
+    "cast": "Fase 1 · Calibra el objetivo",
+    "cat": "Fase 1 · Calibra l'objectiu"
+  },
+  "identity.phase2": {
+    "contexto": "Fase 2",
+    "eng": "Phase 2 · Intercept the relapse",
+    "cast": "Fase 2 · Intercepta la recaída",
+    "cat": "Fase 2 · Intercepta la recaiguda"
+  },
+  "identity.phase3": {
+    "contexto": "Fase 3",
+    "eng": "Phase 3 · Cast the vote",
+    "cast": "Fase 3 · Emite el voto",
+    "cat": "Fase 3 · Emet el vot"
+  },
+  "identity.archetype": {
+    "contexto": "Campo arquetipo",
+    "eng": "Identity archetype",
+    "cast": "Arquetipo de identidad",
+    "cat": "Arquetip d'identitat"
+  },
+  "identity.archetypeHint": {
+    "contexto": "Ayuda arquetipo",
+    "eng": "A clear anchor label for this identity.",
+    "cast": "Una etiqueta ancla clara para esta identidad.",
+    "cat": "Una etiqueta àncora clara per a aquesta identitat."
+  },
+  "identity.archetypePlaceholder": {
+    "contexto": "Placeholder arquetipo",
+    "eng": "Disciplined Founder-Athlete",
+    "cast": "Atleta-fundador disciplinado",
+    "cat": "Atleta-fundador disciplinat"
+  },
+  "identity.narrative": {
+    "contexto": "Campo narrativa",
+    "eng": "A day in the life · first person, present tense",
+    "cast": "Un día en la vida · primera persona, presente",
+    "cat": "Un dia a la vida · primera persona, present"
+  },
+  "identity.narrativeHint": {
+    "contexto": "Ayuda narrativa",
+    "eng": "Write 1–2 pages as your target self. Avoid abstract wishes: describe concrete decisions.",
+    "cast": "Escribe 1–2 páginas como tu yo objetivo. Evita aspiraciones abstractas: describe decisiones concretas.",
+    "cat": "Escriu 1–2 pàgines com el teu jo objectiu. Evita aspiracions abstractes: descriu decisions concretes."
+  },
+  "identity.narrativePlaceholder": {
+    "contexto": "Placeholder narrativa",
+    "eng": "I wake up at 06:00, hydrate immediately and approach my deep work without friction…",
+    "cast": "Me despierto a las 06:00, me hidrato enseguida y afronto el trabajo profundo sin fricción…",
+    "cat": "Em desperto a les 06:00, m'hidrato de seguida i afronto la feina profunda sense fricció…"
+  },
+  "identity.promptsTitle": {
+    "contexto": "Guía de situaciones",
+    "eng": "Describe how this person handles…",
+    "cast": "Describe cómo esta persona gestiona…",
+    "cat": "Descriu com aquesta persona gestiona…"
+  },
+  "identity.promptFatigue": {
+    "contexto": "Situación",
+    "eng": "fatigue",
+    "cast": "el cansancio",
+    "cat": "el cansament"
+  },
+  "identity.promptStress": {
+    "contexto": "Situación",
+    "eng": "stress",
+    "cast": "el estrés",
+    "cat": "l'estrès"
+  },
+  "identity.promptMeals": {
+    "contexto": "Situación",
+    "eng": "meals",
+    "cast": "las comidas",
+    "cat": "els àpats"
+  },
+  "identity.promptBoundaries": {
+    "contexto": "Situación",
+    "eng": "boundary-setting",
+    "cast": "poner límites",
+    "cat": "posar límits"
+  },
+  "identity.promptPressure": {
+    "contexto": "Situación",
+    "eng": "high-pressure moments",
+    "cast": "los momentos de alta presión",
+    "cat": "els moments d'alta pressió"
+  },
+  "identity.words": {
+    "contexto": "Recuento",
+    "eng": "{n} words · target 1–2 pages (≈300–600)",
+    "cast": "{n} palabras · objetivo 1–2 páginas (≈300–600)",
+    "cat": "{n} paraules · objectiu 1–2 pàgines (≈300–600)"
+  },
+  "identity.writeSession": {
+    "contexto": "Temporizador escritura",
+    "eng": "20-minute writing session",
+    "cast": "Sesión de escritura de 20 minutos",
+    "cat": "Sessió d'escriptura de 20 minuts"
+  },
+  "identity.startTimer": {
+    "contexto": "Botón",
+    "eng": "Start",
+    "cast": "Empezar",
+    "cat": "Començar"
+  },
+  "identity.stopTimer": {
+    "contexto": "Botón",
+    "eng": "Stop",
+    "cast": "Parar",
+    "cat": "Aturar"
+  },
+  "identity.timeUp": {
+    "contexto": "Fin temporizador",
+    "eng": "Time's up. Save it.",
+    "cast": "Tiempo. Guárdala.",
+    "cat": "Temps. Desa-la."
+  },
+  "identity.saveNarrative": {
+    "contexto": "Botón guardar",
+    "eng": "Save narrative",
+    "cast": "Guardar narrativa",
+    "cat": "Desar narrativa"
+  },
+  "identity.saved": {
+    "contexto": "Confirmación",
+    "eng": "✓ Saved",
+    "cast": "✓ Guardada",
+    "cat": "✓ Desada"
+  },
+  "identity.horizonStarts": {
+    "contexto": "Nota al guardar",
+    "eng": "Saving it for the first time starts day 1 of 49.",
+    "cast": "Guardarla por primera vez arranca el día 1 de 49.",
+    "cat": "Desar-la per primer cop arrenca el dia 1 de 49."
+  },
+  "identity.horizonTitle": {
+    "contexto": "Horizonte",
+    "eng": "The 7-week horizon",
+    "cast": "El horizonte de 7 semanas",
+    "cat": "L'horitzó de 7 setmanes"
+  },
+  "identity.frictionText": {
+    "contexto": "Fase fricción",
+    "eng": "Weeks 1–6: expect active friction. The brain resists the dissonance; keep collecting evidence.",
+    "cast": "Semanas 1–6: espera fricción activa. El cerebro resiste la disonancia; sigue acumulando evidencias.",
+    "cat": "Setmanes 1–6: espera fricció activa. El cervell resisteix la dissonància; continua acumulant evidències."
+  },
+  "identity.baselineText": {
+    "contexto": "Fase baseline",
+    "eng": "Week 7: the new default takes over. Automaticity starts replacing willpower.",
+    "cast": "Semana 7: el nuevo valor por defecto toma el relevo. La automaticidad empieza a sustituir a la fuerza de voluntad.",
+    "cat": "Setmana 7: el nou valor per defecte pren el relleu. L'automaticitat comença a substituir la força de voluntat."
+  },
+  "identity.doneText": {
+    "contexto": "Horizonte completado",
+    "eng": "Horizon completed. Keep reading, or start a new 49-day cycle with an updated narrative.",
+    "cast": "Horizonte completado. Sigue leyendo o empieza un nuevo ciclo de 49 días con la narrativa actualizada.",
+    "cat": "Horitzó completat. Continua llegint o comença un nou cicle de 49 dies amb la narrativa actualitzada."
+  },
+  "identity.restart": {
+    "contexto": "Reiniciar horizonte",
+    "eng": "Start a new 49-day cycle",
+    "cast": "Empezar otro ciclo de 49 días",
+    "cat": "Començar un altre cicle de 49 dies"
+  },
+  "identity.restartConfirm": {
+    "contexto": "Confirmación reinicio",
+    "eng": "Start a new cycle? The reading counter goes back to day 1. Your proofs are kept.",
+    "cast": "¿Empezar un ciclo nuevo? El contador de lecturas vuelve al día 1. Tus pruebas se conservan.",
+    "cat": "Començar un cicle nou? El comptador de lectures torna al dia 1. Les teves proves es conserven."
+  },
+  "identity.week": {
+    "contexto": "Semana",
+    "eng": "Week",
+    "cast": "Semana",
+    "cat": "Setmana"
+  },
+  "identity.loopsTitle": {
+    "contexto": "Bucles",
+    "eng": "Your automatic loops",
+    "cast": "Tus bucles automáticos",
+    "cat": "Els teus bucles automàtics"
+  },
+  "identity.loopsIntro": {
+    "contexto": "Intro bucles",
+    "eng": "Name each loop of the old thermostat and decide its minimum action in advance: if X shows up, I'll do Y.",
+    "cast": "Pon nombre a cada bucle del viejo termostato y decide de antemano su acción mínima: si aparece X, haré Y.",
+    "cat": "Posa nom a cada bucle del vell termòstat i decideix per endavant la seva acció mínima: si apareix X, faré Y."
+  },
+  "identity.loopName": {
+    "contexto": "Campo",
+    "eng": "Loop name",
+    "cast": "Nombre del bucle",
+    "cat": "Nom del bucle"
+  },
+  "identity.loopTrigger": {
+    "contexto": "Campo",
+    "eng": "If… (the urge)",
+    "cast": "Si… (el impulso)",
+    "cat": "Si… (l'impuls)"
+  },
+  "identity.loopMca": {
+    "contexto": "Campo",
+    "eng": "Then… (minimum congruent action)",
+    "cast": "Entonces… (acción mínima congruente)",
+    "cat": "Aleshores… (acció mínima congruent)"
+  },
+  "identity.addLoop": {
+    "contexto": "Botón",
+    "eng": "Add loop",
+    "cast": "Añadir bucle",
+    "cat": "Afegir bucle"
+  },
+  "identity.addExamples": {
+    "contexto": "Botón",
+    "eng": "Add the examples",
+    "cast": "Añadir los ejemplos",
+    "cat": "Afegir els exemples"
+  },
+  "identity.delete": {
+    "contexto": "Botón",
+    "eng": "Delete",
+    "cast": "Borrar",
+    "cat": "Esborrar"
+  },
+  "identity.ex1Name": {
+    "contexto": "Ejemplo",
+    "eng": "Comfort Loop",
+    "cast": "Bucle de comodidad",
+    "cat": "Bucle de comoditat"
+  },
+  "identity.ex1Trigger": {
+    "contexto": "Ejemplo",
+    "eng": "I want to skip the workout",
+    "cast": "Quiero saltarme el entreno",
+    "cat": "Vull saltar-me l'entrenament"
+  },
+  "identity.ex1Mca": {
+    "contexto": "Ejemplo",
+    "eng": "Put my shoes on and walk out the front door",
+    "cast": "Ponerme las zapatillas y salir por la puerta",
+    "cat": "Posar-me les sabatilles i sortir per la porta"
+  },
+  "identity.ex2Name": {
+    "contexto": "Ejemplo",
+    "eng": "Escapism Loop",
+    "cast": "Bucle de escape",
+    "cat": "Bucle d'evasió"
+  },
+  "identity.ex2Trigger": {
+    "contexto": "Ejemplo",
+    "eng": "I want to binge-scroll",
+    "cast": "Quiero hacer scroll sin fin",
+    "cat": "Vull fer scroll sense fi"
+  },
+  "identity.ex2Mca": {
+    "contexto": "Ejemplo",
+    "eng": "Close the app and write one sentence of work",
+    "cast": "Cerrar la app y escribir una frase de trabajo",
+    "cat": "Tancar l'app i escriure una frase de feina"
+  },
+  "identity.auditTitle": {
+    "contexto": "Auditoría",
+    "eng": "Mismatch audit",
+    "cast": "Auditoría de desajuste",
+    "cat": "Auditoria de desajust"
+  },
+  "identity.auditIntro": {
+    "contexto": "Intro auditoría",
+    "eng": "When an urge from the old thermostat shows up, run the 4 steps: pause, label, breathe, act.",
+    "cast": "Cuando aparezca un impulso del viejo termostato, ejecuta los 4 pasos: pausa, etiqueta, respira, actúa.",
+    "cat": "Quan aparegui un impuls del vell termòstat, executa els 4 passos: pausa, etiqueta, respira, actua."
+  },
+  "identity.auditStats": {
+    "contexto": "Estadística",
+    "eng": "{n} audits · {m} actions taken",
+    "cast": "{n} auditorías · {m} acciones ejecutadas",
+    "cat": "{n} auditories · {m} accions executades"
+  },
+  "identity.step": {
+    "contexto": "Paso",
+    "eng": "Step {n} of 4",
+    "cast": "Paso {n} de 4",
+    "cat": "Pas {n} de 4"
+  },
+  "identity.pauseTitle": {
+    "contexto": "Paso 1",
+    "eng": "Pause",
+    "cast": "Pausa",
+    "cat": "Pausa"
+  },
+  "identity.pauseText": {
+    "contexto": "Paso 1",
+    "eng": "Freeze. Don't do anything for 3 seconds.",
+    "cast": "Congélate. No hagas nada durante 3 segundos.",
+    "cat": "Congela't. No facis res durant 3 segons."
+  },
+  "identity.labelTitle": {
+    "contexto": "Paso 2",
+    "eng": "Label the pattern",
+    "cast": "Etiqueta el patrón",
+    "cat": "Etiqueta el patró"
+  },
+  "identity.labelText": {
+    "contexto": "Paso 2",
+    "eng": "Which loop is this? Naming it separates the urge from who you are.",
+    "cast": "¿Qué bucle es este? Nombrarlo separa el impulso de quien eres.",
+    "cat": "Quin bucle és aquest? Anomenar-lo separa l'impuls de qui ets."
+  },
+  "identity.labelSay": {
+    "contexto": "Paso 2",
+    "eng": "This is the {loop}.",
+    "cast": "Esto es el {loop}.",
+    "cat": "Això és el {loop}."
+  },
+  "identity.otherLoop": {
+    "contexto": "Paso 2",
+    "eng": "Another loop…",
+    "cast": "Otro bucle…",
+    "cat": "Un altre bucle…"
+  },
+  "identity.breathTitle": {
+    "contexto": "Paso 3",
+    "eng": "One full diaphragmatic breath",
+    "cast": "Una respiración diafragmática completa",
+    "cat": "Una respiració diafragmàtica completa"
+  },
+  "identity.breathText": {
+    "contexto": "Paso 3",
+    "eng": "Inhale deeply through your nose, exhale long and slow.",
+    "cast": "Inhala hondo por la nariz y exhala largo y lento.",
+    "cat": "Inspira fondo pel nas i expira llarg i lent."
+  },
+  "identity.inhale": {
+    "contexto": "Paso 3",
+    "eng": "Inhale",
+    "cast": "Inhala",
+    "cat": "Inspira"
+  },
+  "identity.exhale": {
+    "contexto": "Paso 3",
+    "eng": "Exhale",
+    "cast": "Exhala",
+    "cat": "Expira"
+  },
+  "identity.mcaTitle": {
+    "contexto": "Paso 4",
+    "eng": "Minimum congruent action",
+    "cast": "Acción mínima congruente",
+    "cat": "Acció mínima congruent"
+  },
+  "identity.mcaText": {
+    "contexto": "Paso 4",
+    "eng": "What is the absolute smallest action {who} would take right now?",
+    "cast": "¿Cuál es la acción más pequeña que {who} haría ahora mismo?",
+    "cat": "Quina és l'acció més petita que {who} faria ara mateix?"
+  },
+  "identity.yourTarget": {
+    "contexto": "Paso 4 sin arquetipo",
+    "eng": "your target identity",
+    "cast": "tu identidad objetivo",
+    "cat": "la teva identitat objectiu"
+  },
+  "identity.doIt": {
+    "contexto": "Paso 4",
+    "eng": "I'm doing it now",
+    "cast": "La hago ahora",
+    "cat": "La faig ara"
+  },
+  "identity.notNow": {
+    "contexto": "Paso 4",
+    "eng": "Not this time",
+    "cast": "Esta vez no",
+    "cat": "Aquest cop no"
+  },
+  "identity.votedTitle": {
+    "contexto": "Fin",
+    "eng": "Vote cast",
+    "cast": "Voto emitido",
+    "cat": "Vot emès"
+  },
+  "identity.votedText": {
+    "contexto": "Fin",
+    "eng": "It's in your evidence ledger. Every action is a vote for who you're becoming.",
+    "cast": "Queda en tu registro de evidencias. Cada acción es un voto por la persona en la que te conviertes.",
+    "cat": "Queda al teu registre d'evidències. Cada acció és un vot per la persona en qui et converteixes."
+  },
+  "identity.loggedTitle": {
+    "contexto": "Fin",
+    "eng": "Logged",
+    "cast": "Registrado",
+    "cat": "Registrat"
+  },
+  "identity.loggedText": {
+    "contexto": "Fin",
+    "eng": "Noticing the loop already counts. Next time, choose an even smaller action.",
+    "cast": "Detectar el bucle ya cuenta. La próxima vez, elige una acción todavía más pequeña.",
+    "cat": "Detectar el bucle ja compta. La propera vegada, tria una acció encara més petita."
+  },
+  "identity.continue": {
+    "contexto": "Botón",
+    "eng": "Continue",
+    "cast": "Continuar",
+    "cat": "Continuar"
+  },
+  "identity.ledgerTitle": {
+    "contexto": "Registro",
+    "eng": "Evidence of {who}",
+    "cast": "Pruebas de {who}",
+    "cat": "Proves de {who}"
+  },
+  "identity.ledgerFallback": {
+    "contexto": "Registro sin arquetipo",
+    "eng": "Evidence log",
+    "cast": "Registro de evidencias",
+    "cat": "Registre d'evidències"
+  },
+  "identity.ledgerIntro": {
+    "contexto": "Intro registro",
+    "eng": "You don't wait to feel confident: you collect receipts. The app logs what it already sees; add the rest by hand.",
+    "cast": "No esperas a sentirte seguro: acumulas recibos. La app anota lo que ya ve; añade tú el resto a mano.",
+    "cat": "No esperes a sentir-te segur: acumules rebuts. L'app anota el que ja veu; afegeix tu la resta a mà."
+  },
+  "identity.ledgerReview": {
+    "contexto": "Nota científica",
+    "eng": "The effect comes from reviewing them as evidence of who you are, not from the count. Read today's before closing the day.",
+    "cast": "El efecto viene de revisarlas como prueba de quién eres, no del recuento. Repasa las de hoy antes de cerrar el día.",
+    "cat": "L'efecte ve de revisar-les com a prova de qui ets, no del recompte. Repassa les d'avui abans de tancar el dia."
+  },
+  "identity.auto": {
+    "contexto": "Etiqueta",
+    "eng": "auto",
+    "cast": "auto",
+    "cat": "auto"
+  },
+  "identity.manual": {
+    "contexto": "Etiqueta",
+    "eng": "manual",
+    "cast": "manual",
+    "cat": "manual"
+  },
+  "identity.today": {
+    "contexto": "Fecha",
+    "eng": "Today",
+    "cast": "Hoy",
+    "cat": "Avui"
+  },
+  "identity.yesterday": {
+    "contexto": "Fecha",
+    "eng": "Yesterday",
+    "cast": "Ayer",
+    "cat": "Ahir"
+  },
+  "identity.noProofs": {
+    "contexto": "Vacío",
+    "eng": "No proofs yet today.",
+    "cast": "Aún no hay pruebas hoy.",
+    "cat": "Encara no hi ha proves avui."
+  },
+  "identity.p.reading": {
+    "contexto": "Prueba auto",
+    "eng": "Read my identity narrative",
+    "cast": "Leí mi narrativa de identidad",
+    "cat": "He llegit la meva narrativa d'identitat"
+  },
+  "identity.p.sets": {
+    "contexto": "Prueba auto",
+    "eng": "{n} sets of {x}",
+    "cast": "{n} series de {x}",
+    "cat": "{n} sèries de {x}"
+  },
+  "identity.p.meal": {
+    "contexto": "Prueba auto",
+    "eng": "Meal done: {x}",
+    "cast": "Comida cumplida: {x}",
+    "cat": "Àpat complert: {x}"
+  },
+  "identity.p.spartan": {
+    "contexto": "Prueba auto",
+    "eng": "Completed the Spartan circuit",
+    "cast": "Completé el circuito Spartan",
+    "cat": "He completat el circuit Spartan"
+  },
+  "identity.p.challenge": {
+    "contexto": "Prueba auto",
+    "eng": "30-day challenge · day {n}",
+    "cast": "Reto de 30 días · día {n}",
+    "cat": "Repte de 30 dies · dia {n}"
+  },
+  "identity.p.journal": {
+    "contexto": "Prueba auto",
+    "eng": "Wrote my journal entry",
+    "cast": "Escribí mi diario",
+    "cat": "He escrit el meu diari"
+  },
+  "identity.p.audit": {
+    "contexto": "Prueba auto",
+    "eng": "Interrupted a loop: {x}",
+    "cast": "Interrumpí un bucle: {x}",
+    "cat": "He interromput un bucle: {x}"
+  },
+  "identity.slot.pre": {
+    "contexto": "Comida",
+    "eng": "pre-workout shake",
+    "cast": "batido pre-entreno",
+    "cat": "batut pre-entrenament"
+  },
+  "identity.slot.post": {
+    "contexto": "Comida",
+    "eng": "post-workout shake",
+    "cast": "batido post-entreno",
+    "cat": "batut post-entrenament"
+  },
+  "identity.slot.desayuno": {
+    "contexto": "Comida",
+    "eng": "breakfast",
+    "cast": "desayuno",
+    "cat": "esmorzar"
+  },
+  "identity.slot.almuerzo": {
+    "contexto": "Comida",
+    "eng": "mid-morning",
+    "cast": "almuerzo",
+    "cat": "mig matí"
+  },
+  "identity.slot.comida": {
+    "contexto": "Comida",
+    "eng": "lunch",
+    "cast": "comida",
+    "cat": "dinar"
+  },
+  "identity.slot.merienda": {
+    "contexto": "Comida",
+    "eng": "snack",
+    "cast": "merienda",
+    "cat": "berenar"
+  },
+  "identity.slot.cena": {
+    "contexto": "Comida",
+    "eng": "dinner",
+    "cast": "cena",
+    "cat": "sopar"
+  },
+  "identity.scienceTitle": {
+    "contexto": "Ciencia",
+    "eng": "Why it works",
+    "cast": "Por qué funciona",
+    "cat": "Per què funciona"
+  },
+  "identity.sci1": {
+    "contexto": "Ciencia",
+    "eng": "Future-self continuity (Hershfield, UCLA): the more vivid and close your future self feels, the less you discount long-term outcomes. The present-tense narrative narrows that gap.",
+    "cast": "Continuidad del yo futuro (Hershfield, UCLA): cuanto más vívido y cercano sientes a tu yo futuro, menos descuentas los resultados a largo plazo. La narrativa en presente acorta esa distancia.",
+    "cat": "Continuïtat del jo futur (Hershfield, UCLA): com més vívid i proper sents el teu jo futur, menys descomptes els resultats a llarg termini. La narrativa en present escurça aquesta distància."
+  },
+  "identity.sci2": {
+    "contexto": "Ciencia",
+    "eng": "Self-perception and dissonance (Bem 1972, Festinger 1957): we infer who we are by watching what we do. Each logged proof is behavioural evidence for the new identity.",
+    "cast": "Autopercepción y disonancia (Bem 1972, Festinger 1957): deducimos quiénes somos observando lo que hacemos. Cada prueba registrada es evidencia conductual de la nueva identidad.",
+    "cat": "Autopercepció i dissonància (Bem 1972, Festinger 1957): deduïm qui som observant el que fem. Cada prova registrada és evidència conductual de la nova identitat."
+  },
+  "identity.sci3": {
+    "contexto": "Ciencia",
+    "eng": "Affect labelling (Lieberman, 2007): putting the urge into words lowers amygdala activity and re-engages the prefrontal cortex.",
+    "cast": "Etiquetado afectivo (Lieberman, 2007): poner palabras al impulso reduce la actividad de la amígdala y devuelve el control al córtex prefrontal.",
+    "cat": "Etiquetatge afectiu (Lieberman, 2007): posar paraules a l'impuls redueix l'activitat de l'amígdala i retorna el control al còrtex prefrontal."
+  },
+  "identity.sci4": {
+    "contexto": "Ciencia",
+    "eng": "Implementation intentions (Gollwitzer): deciding \"if X, then Y\" in advance greatly improves goal attainment. That's why each loop carries its pre-set action.",
+    "cast": "Intenciones de implementación (Gollwitzer): decidir de antemano \"si X, entonces Y\" mejora mucho el logro de objetivos. Por eso cada bucle lleva su acción ya decidida.",
+    "cat": "Intencions d'implementació (Gollwitzer): decidir per endavant \"si X, aleshores Y\" millora molt l'assoliment d'objectius. Per això cada bucle porta la seva acció ja decidida."
+  },
+  "identity.sci5": {
+    "contexto": "Ciencia",
+    "eng": "Habit automaticity (Lally et al., UCL 2009): automaticity grows along a curve that flattens over weeks. The study's average was 66 days, with a wide range (18–254) depending on the person and the habit; 49 days is a working horizon, not a guarantee.",
+    "cast": "Automaticidad del hábito (Lally et al., UCL 2009): la automaticidad crece en una curva que se aplana con las semanas. La media del estudio fue de 66 días, con un rango amplio (18–254) según la persona y el hábito; 49 días es un horizonte de trabajo, no una garantía.",
+    "cat": "Automaticitat de l'hàbit (Lally et al., UCL 2009): l'automaticitat creix en una corba que s'aplana amb les setmanes. La mitjana de l'estudi va ser de 66 dies, amb un rang ampli (18–254) segons la persona i l'hàbit; 49 dies és un horitzó de treball, no una garantia."
+  },
+  "identity.sci6": {
+    "contexto": "Ciencia",
+    "eng": "The \"identity thermostat\" comes from cybernetics (Maltz 1960; Carver & Scheier 1982): the self-image acts as a set-point that pulls behaviour back to baseline. It's a useful metaphor more than a measured mechanism.",
+    "cast": "El \"termostato de identidad\" viene de la cibernética (Maltz 1960; Carver y Scheier 1982): la autoimagen actúa como un punto de consigna que devuelve la conducta a su línea base. Es una metáfora útil más que un mecanismo medido.",
+    "cat": "El \"termòstat d'identitat\" ve de la cibernètica (Maltz 1960; Carver i Scheier 1982): l'autoimatge actua com un punt de consigna que retorna la conducta a la seva línia base. És una metàfora útil més que un mecanisme mesurat."
+  }
+}

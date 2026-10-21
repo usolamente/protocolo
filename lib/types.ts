@@ -216,3 +216,46 @@ export interface UserConfig {
   adherence: Adherence;
   verbosity: Verbosity;
 }
+
+// ─────────────────────────────────────────────────────────
+// Identidad (arquitectura de identidad · horizonte de 49 días)
+// ─────────────────────────────────────────────────────────
+
+/** Bucle automático del "viejo termostato", con su acción mínima congruente. */
+export interface IdentityLoop {
+  id: string;
+  name: string; // "Bucle de comodidad"
+  trigger: string; // "Cuando quiero saltarme el entreno…"
+  mca: string; // acción mínima congruente: "Me pongo las zapatillas y salgo por la puerta"
+}
+
+/** Registro de una auditoría de desajuste (pausa → etiqueta → respiración → acción). */
+export interface MismatchAudit {
+  id: string;
+  date: string; // ISO yyyy-mm-dd
+  time: string; // "HH:MM"
+  loopId: string | null;
+  loopName: string;
+  mca: string;
+  acted: boolean; // ¿se ejecutó la acción mínima congruente?
+}
+
+/** Microprueba anotada a mano en el registro de evidencias. */
+export interface ManualProof {
+  id: string;
+  date: string; // ISO yyyy-mm-dd
+  time: string; // "HH:MM"
+  text: string;
+}
+
+export interface IdentityData {
+  archetype: string;
+  narrative: string;
+  /** Día 1 del horizonte de 49 días (se fija al guardar la primera narrativa). */
+  startDate: string | null;
+  /** Fechas ISO en las que se marcó la lectura matutina como hecha. */
+  readings: Record<string, true>;
+  loops: IdentityLoop[];
+  audits: MismatchAudit[];
+  proofs: ManualProof[];
+}

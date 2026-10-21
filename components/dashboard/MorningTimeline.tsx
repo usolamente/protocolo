@@ -7,6 +7,8 @@ import { getDayPlan } from "@/lib/data/weekPlan";
 import { cn, currentWeekDay } from "@/lib/utils";
 import { useT } from "@/lib/i18n/useT";
 import { useTData } from "@/lib/i18n/useTData";
+import { useProtocolStore } from "@/lib/store";
+import { toISODate } from "@/lib/utils";
 
 function timeToMinutes(t: string): number {
   const [h, m] = t.split(":").map(Number);
@@ -129,6 +131,7 @@ export function MorningTimeline() {
               <p className="text-xs text-bone-300 mt-1 leading-relaxed">
                 {td(phase.detail)}
               </p>
+              {phase.kind === "neuro" && <IdentityReadingRow t={t} />}
               {phase.kind === "lift" && (
                 <TrainingCTA kind={todayKind} t={t} />
               )}
@@ -193,5 +196,27 @@ function TrainingCTA({
         )}
       </Link>
     </div>
+  );
+}
+
+/** Enlace de la fase Neurocognitivo a la lectura de identidad de Hoy. */
+function IdentityReadingRow({ t }: { t: (k: string) => string }) {
+  const hasNarrative = useProtocolStore((s) => s.identity.narrative.trim().length > 0);
+  const readToday = useProtocolStore((s) => !!s.identity.readings[toISODate()]);
+
+  return (
+    <a
+      href={hasNarrative ? "#identidad" : "/bienestar#identidad"}
+      className={cn(
+        "mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 transition-colors",
+        readToday
+          ? "border-sage-300/60 bg-sage-900/30 text-sage-200"
+          : "border-ink-700 text-bone-300 hover:border-sage-300/40 hover:text-sage-300",
+      )}
+    >
+      <span className="font-mono text-[11px] tracking-wide">
+        {t("identity.morningRow")} · {readToday ? "✓" : t("identity.pending")}
+      </span>
+    </a>
   );
 }

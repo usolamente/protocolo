@@ -1,0 +1,126 @@
+﻿clave;contexto;fuente;castellano;catalan;tipo
+identity.pending;Estado corto;pending;pendiente;pendent;interfaz
+identity.eyebrow;Etiqueta superior del bloque de identidad;Identity;Identidad;Identitat;interfaz
+identity.dayOf;Contador del horizonte;Day {n} of 49;Día {n} de 49;Dia {n} de 49;interfaz
+identity.notStarted;Horizonte sin empezar;Not started;Sin empezar;Sense començar;interfaz
+identity.horizonDone;Horizonte terminado;49 days completed;49 días completados;49 dies completats;interfaz
+identity.defineTitle;Título si no hay narrativa;Define your target identity;Define tu identidad objetivo;Defineix la teva identitat objectiu;interfaz
+identity.defineText;Texto si no hay narrativa;Write your future-self narrative and give it a name. From then on, you'll read it every morning for 49 days.;Escribe la narrativa de tu yo futuro y ponle nombre. A partir de ahí, la leerás cada mañana durante 49 días.;Escriu la narrativa del teu jo futur i posa-li nom. A partir d'aquí, la llegiràs cada matí durant 49 dies.;interfaz
+identity.writeCta;Botón que lleva a Cuidado;Write my narrative;Escribir mi narrativa;Escriure la meva narrativa;interfaz
+identity.readPending;Estado lectura pendiente;Morning reading pending;Lectura matutina pendiente;Lectura matinal pendent;interfaz
+identity.readDone;Estado lectura hecha;Read today;Leída hoy;Llegida avui;interfaz
+identity.readOpen;Abrir lectura;Read my narrative;Leer mi narrativa;Llegir la meva narrativa;interfaz
+identity.readHint;Instrucción de lectura;2–3 minutes, before checking your phone. Read it as who you already are.;2–3 minutos, antes de mirar el móvil. Léela como quien ya eres.;2–3 minuts, abans de mirar el mòbil. Llegeix-la com qui ja ets.;interfaz
+identity.readMin;Temporizador de lectura;Minimum reading;Lectura mínima;Lectura mínima;interfaz
+identity.markRead;Botón marcar leída;Mark as read;Marcar como leída;Marcar com a llegida;interfaz
+identity.availableIn;Botón bloqueado;Available in {s};Disponible en {s};Disponible en {s};interfaz
+identity.undoRead;Deshacer lectura;Undo;Deshacer;Desfer;interfaz
+identity.readings;Contador de lecturas;Readings;Lecturas;Lectures;interfaz
+identity.readStreak;Racha de lecturas;streak {n};racha {n};ratxa {n};interfaz
+identity.mandatory;Aviso de obligatoriedad;Mandatory · it can't be hidden;Obligatoria · no se puede ocultar;Obligatòria · no es pot amagar;interfaz
+identity.interrupt;Botón auditoría;Interrupt an urge;Interrumpir un impulso;Interrompre un impuls;interfaz
+identity.addProof;Botón anotar prueba;Log a proof;Anotar prueba;Anotar prova;interfaz
+identity.proofPlaceholder;Placeholder prueba;e.g. Hit my protein goal at lunch;p. ej. Cumplí la proteína en la comida;p. ex. He complert la proteïna al dinar;interfaz
+identity.votesToday;Votos de hoy;Votes today;Votos de hoy;Vots d'avui;interfaz
+identity.votesTotal;Votos totales;Votes in the horizon;Votos en el horizonte;Vots a l'horitzó;interfaz
+identity.morningRow;Línea en la ventana matutina;Identity reading;Lectura de identidad;Lectura d'identitat;interfaz
+identity.careTitle;Título en Cuidado;Your future self;Tu yo futuro;El teu jo futur;interfaz
+identity.careIntro;Intro en Cuidado;Three pillars: a future-self narrative you read every morning, an audit to intercept the old patterns, and a ledger of micro-proofs. Belief follows evidence.;Tres pilares: una narrativa del yo futuro que lees cada mañana, una auditoría para interceptar los patrones viejos y un registro de micropruebas. La creencia sigue a la evidencia.;Tres pilars: una narrativa del jo futur que llegeixes cada matí, una auditoria per interceptar els patrons vells i un registre de microproves. La creença segueix l'evidència.;interfaz
+identity.phase1;Fase 1;Phase 1 · Calibrate the target;Fase 1 · Calibra el objetivo;Fase 1 · Calibra l'objectiu;interfaz
+identity.phase2;Fase 2;Phase 2 · Intercept the relapse;Fase 2 · Intercepta la recaída;Fase 2 · Intercepta la recaiguda;interfaz
+identity.phase3;Fase 3;Phase 3 · Cast the vote;Fase 3 · Emite el voto;Fase 3 · Emet el vot;interfaz
+identity.archetype;Campo arquetipo;Identity archetype;Arquetipo de identidad;Arquetip d'identitat;interfaz
+identity.archetypeHint;Ayuda arquetipo;A clear anchor label for this identity.;Una etiqueta ancla clara para esta identidad.;Una etiqueta àncora clara per a aquesta identitat.;interfaz
+identity.archetypePlaceholder;Placeholder arquetipo;Disciplined Founder-Athlete;Atleta-fundador disciplinado;Atleta-fundador disciplinat;interfaz
+identity.narrative;Campo narrativa;A day in the life · first person, present tense;Un día en la vida · primera persona, presente;Un dia a la vida · primera persona, present;interfaz
+identity.narrativeHint;Ayuda narrativa;Write 1–2 pages as your target self. Avoid abstract wishes: describe concrete decisions.;Escribe 1–2 páginas como tu yo objetivo. Evita aspiraciones abstractas: describe decisiones concretas.;Escriu 1–2 pàgines com el teu jo objectiu. Evita aspiracions abstractes: descriu decisions concretes.;interfaz
+identity.narrativePlaceholder;Placeholder narrativa;I wake up at 06:00, hydrate immediately and approach my deep work without friction…;Me despierto a las 06:00, me hidrato enseguida y afronto el trabajo profundo sin fricción…;Em desperto a les 06:00, m'hidrato de seguida i afronto la feina profunda sense fricció…;interfaz
+identity.promptsTitle;Guía de situaciones;Describe how this person handles…;Describe cómo esta persona gestiona…;Descriu com aquesta persona gestiona…;interfaz
+identity.promptFatigue;Situación;fatigue;el cansancio;el cansament;interfaz
+identity.promptStress;Situación;stress;el estrés;l'estrès;interfaz
+identity.promptMeals;Situación;meals;las comidas;els àpats;interfaz
+identity.promptBoundaries;Situación;boundary-setting;poner límites;posar límits;interfaz
+identity.promptPressure;Situación;high-pressure moments;los momentos de alta presión;els moments d'alta pressió;interfaz
+identity.words;Recuento;{n} words · target 1–2 pages (≈300–600);{n} palabras · objetivo 1–2 páginas (≈300–600);{n} paraules · objectiu 1–2 pàgines (≈300–600);interfaz
+identity.writeSession;Temporizador escritura;20-minute writing session;Sesión de escritura de 20 minutos;Sessió d'escriptura de 20 minuts;interfaz
+identity.startTimer;Botón;Start;Empezar;Començar;interfaz
+identity.stopTimer;Botón;Stop;Parar;Aturar;interfaz
+identity.timeUp;Fin temporizador;Time's up. Save it.;Tiempo. Guárdala.;Temps. Desa-la.;interfaz
+identity.saveNarrative;Botón guardar;Save narrative;Guardar narrativa;Desar narrativa;interfaz
+identity.saved;Confirmación;✓ Saved;✓ Guardada;✓ Desada;interfaz
+identity.horizonStarts;Nota al guardar;Saving it for the first time starts day 1 of 49.;Guardarla por primera vez arranca el día 1 de 49.;Desar-la per primer cop arrenca el dia 1 de 49.;interfaz
+identity.horizonTitle;Horizonte;The 7-week horizon;El horizonte de 7 semanas;L'horitzó de 7 setmanes;interfaz
+identity.frictionText;Fase fricción;"Weeks 1–6: expect active friction. The brain resists the dissonance; keep collecting evidence.";"Semanas 1–6: espera fricción activa. El cerebro resiste la disonancia; sigue acumulando evidencias.";"Setmanes 1–6: espera fricció activa. El cervell resisteix la dissonància; continua acumulant evidències.";interfaz
+identity.baselineText;Fase baseline;Week 7: the new default takes over. Automaticity starts replacing willpower.;Semana 7: el nuevo valor por defecto toma el relevo. La automaticidad empieza a sustituir a la fuerza de voluntad.;Setmana 7: el nou valor per defecte pren el relleu. L'automaticitat comença a substituir la força de voluntat.;interfaz
+identity.doneText;Horizonte completado;Horizon completed. Keep reading, or start a new 49-day cycle with an updated narrative.;Horizonte completado. Sigue leyendo o empieza un nuevo ciclo de 49 días con la narrativa actualizada.;Horitzó completat. Continua llegint o comença un nou cicle de 49 dies amb la narrativa actualitzada.;interfaz
+identity.restart;Reiniciar horizonte;Start a new 49-day cycle;Empezar otro ciclo de 49 días;Començar un altre cicle de 49 dies;interfaz
+identity.restartConfirm;Confirmación reinicio;Start a new cycle? The reading counter goes back to day 1. Your proofs are kept.;¿Empezar un ciclo nuevo? El contador de lecturas vuelve al día 1. Tus pruebas se conservan.;Començar un cicle nou? El comptador de lectures torna al dia 1. Les teves proves es conserven.;interfaz
+identity.week;Semana;Week;Semana;Setmana;interfaz
+identity.loopsTitle;Bucles;Your automatic loops;Tus bucles automáticos;Els teus bucles automàtics;interfaz
+identity.loopsIntro;Intro bucles;Name each loop of the old thermostat and decide its minimum action in advance: if X shows up, I'll do Y.;Pon nombre a cada bucle del viejo termostato y decide de antemano su acción mínima: si aparece X, haré Y.;Posa nom a cada bucle del vell termòstat i decideix per endavant la seva acció mínima: si apareix X, faré Y.;interfaz
+identity.loopName;Campo;Loop name;Nombre del bucle;Nom del bucle;interfaz
+identity.loopTrigger;Campo;If… (the urge);Si… (el impulso);Si… (l'impuls);interfaz
+identity.loopMca;Campo;Then… (minimum congruent action);Entonces… (acción mínima congruente);Aleshores… (acció mínima congruent);interfaz
+identity.addLoop;Botón;Add loop;Añadir bucle;Afegir bucle;interfaz
+identity.addExamples;Botón;Add the examples;Añadir los ejemplos;Afegir els exemples;interfaz
+identity.delete;Botón;Delete;Borrar;Esborrar;interfaz
+identity.ex1Name;Ejemplo;Comfort Loop;Bucle de comodidad;Bucle de comoditat;interfaz
+identity.ex1Trigger;Ejemplo;I want to skip the workout;Quiero saltarme el entreno;Vull saltar-me l'entrenament;interfaz
+identity.ex1Mca;Ejemplo;Put my shoes on and walk out the front door;Ponerme las zapatillas y salir por la puerta;Posar-me les sabatilles i sortir per la porta;interfaz
+identity.ex2Name;Ejemplo;Escapism Loop;Bucle de escape;Bucle d'evasió;interfaz
+identity.ex2Trigger;Ejemplo;I want to binge-scroll;Quiero hacer scroll sin fin;Vull fer scroll sense fi;interfaz
+identity.ex2Mca;Ejemplo;Close the app and write one sentence of work;Cerrar la app y escribir una frase de trabajo;Tancar l'app i escriure una frase de feina;interfaz
+identity.auditTitle;Auditoría;Mismatch audit;Auditoría de desajuste;Auditoria de desajust;interfaz
+identity.auditIntro;Intro auditoría;When an urge from the old thermostat shows up, run the 4 steps: pause, label, breathe, act.;Cuando aparezca un impulso del viejo termostato, ejecuta los 4 pasos: pausa, etiqueta, respira, actúa.;Quan aparegui un impuls del vell termòstat, executa els 4 passos: pausa, etiqueta, respira, actua.;interfaz
+identity.auditStats;Estadística;{n} audits · {m} actions taken;{n} auditorías · {m} acciones ejecutadas;{n} auditories · {m} accions executades;interfaz
+identity.step;Paso;Step {n} of 4;Paso {n} de 4;Pas {n} de 4;interfaz
+identity.pauseTitle;Paso 1;Pause;Pausa;Pausa;interfaz
+identity.pauseText;Paso 1;Freeze. Don't do anything for 3 seconds.;Congélate. No hagas nada durante 3 segundos.;Congela't. No facis res durant 3 segons.;interfaz
+identity.labelTitle;Paso 2;Label the pattern;Etiqueta el patrón;Etiqueta el patró;interfaz
+identity.labelText;Paso 2;Which loop is this? Naming it separates the urge from who you are.;¿Qué bucle es este? Nombrarlo separa el impulso de quien eres.;Quin bucle és aquest? Anomenar-lo separa l'impuls de qui ets.;interfaz
+identity.labelSay;Paso 2;This is the {loop}.;Esto es el {loop}.;Això és el {loop}.;interfaz
+identity.otherLoop;Paso 2;Another loop…;Otro bucle…;Un altre bucle…;interfaz
+identity.breathTitle;Paso 3;One full diaphragmatic breath;Una respiración diafragmática completa;Una respiració diafragmàtica completa;interfaz
+identity.breathText;Paso 3;Inhale deeply through your nose, exhale long and slow.;Inhala hondo por la nariz y exhala largo y lento.;Inspira fondo pel nas i expira llarg i lent.;interfaz
+identity.inhale;Paso 3;Inhale;Inhala;Inspira;interfaz
+identity.exhale;Paso 3;Exhale;Exhala;Expira;interfaz
+identity.mcaTitle;Paso 4;Minimum congruent action;Acción mínima congruente;Acció mínima congruent;interfaz
+identity.mcaText;Paso 4;What is the absolute smallest action {who} would take right now?;¿Cuál es la acción más pequeña que {who} haría ahora mismo?;Quina és l'acció més petita que {who} faria ara mateix?;interfaz
+identity.yourTarget;Paso 4 sin arquetipo;your target identity;tu identidad objetivo;la teva identitat objectiu;interfaz
+identity.doIt;Paso 4;I'm doing it now;La hago ahora;La faig ara;interfaz
+identity.notNow;Paso 4;Not this time;Esta vez no;Aquest cop no;interfaz
+identity.votedTitle;Fin;Vote cast;Voto emitido;Vot emès;interfaz
+identity.votedText;Fin;It's in your evidence ledger. Every action is a vote for who you're becoming.;Queda en tu registro de evidencias. Cada acción es un voto por la persona en la que te conviertes.;Queda al teu registre d'evidències. Cada acció és un vot per la persona en qui et converteixes.;interfaz
+identity.loggedTitle;Fin;Logged;Registrado;Registrat;interfaz
+identity.loggedText;Fin;Noticing the loop already counts. Next time, choose an even smaller action.;Detectar el bucle ya cuenta. La próxima vez, elige una acción todavía más pequeña.;Detectar el bucle ja compta. La propera vegada, tria una acció encara més petita.;interfaz
+identity.continue;Botón;Continue;Continuar;Continuar;interfaz
+identity.ledgerTitle;Registro;Evidence of {who};Pruebas de {who};Proves de {who};interfaz
+identity.ledgerFallback;Registro sin arquetipo;Evidence log;Registro de evidencias;Registre d'evidències;interfaz
+identity.ledgerIntro;Intro registro;"You don't wait to feel confident: you collect receipts. The app logs what it already sees; add the rest by hand.";"No esperas a sentirte seguro: acumulas recibos. La app anota lo que ya ve; añade tú el resto a mano.";"No esperes a sentir-te segur: acumules rebuts. L'app anota el que ja veu; afegeix tu la resta a mà.";interfaz
+identity.ledgerReview;Nota científica;The effect comes from reviewing them as evidence of who you are, not from the count. Read today's before closing the day.;El efecto viene de revisarlas como prueba de quién eres, no del recuento. Repasa las de hoy antes de cerrar el día.;L'efecte ve de revisar-les com a prova de qui ets, no del recompte. Repassa les d'avui abans de tancar el dia.;interfaz
+identity.auto;Etiqueta;auto;auto;auto;interfaz
+identity.manual;Etiqueta;manual;manual;manual;interfaz
+identity.today;Fecha;Today;Hoy;Avui;interfaz
+identity.yesterday;Fecha;Yesterday;Ayer;Ahir;interfaz
+identity.noProofs;Vacío;No proofs yet today.;Aún no hay pruebas hoy.;Encara no hi ha proves avui.;interfaz
+identity.p.reading;Prueba auto;Read my identity narrative;Leí mi narrativa de identidad;He llegit la meva narrativa d'identitat;interfaz
+identity.p.sets;Prueba auto;{n} sets of {x};{n} series de {x};{n} sèries de {x};interfaz
+identity.p.meal;Prueba auto;Meal done: {x};Comida cumplida: {x};Àpat complert: {x};interfaz
+identity.p.spartan;Prueba auto;Completed the Spartan circuit;Completé el circuito Spartan;He completat el circuit Spartan;interfaz
+identity.p.challenge;Prueba auto;30-day challenge · day {n};Reto de 30 días · día {n};Repte de 30 dies · dia {n};interfaz
+identity.p.journal;Prueba auto;Wrote my journal entry;Escribí mi diario;He escrit el meu diari;interfaz
+identity.p.audit;Prueba auto;Interrupted a loop: {x};Interrumpí un bucle: {x};He interromput un bucle: {x};interfaz
+identity.slot.pre;Comida;pre-workout shake;batido pre-entreno;batut pre-entrenament;interfaz
+identity.slot.post;Comida;post-workout shake;batido post-entreno;batut post-entrenament;interfaz
+identity.slot.desayuno;Comida;breakfast;desayuno;esmorzar;interfaz
+identity.slot.almuerzo;Comida;mid-morning;almuerzo;mig matí;interfaz
+identity.slot.comida;Comida;lunch;comida;dinar;interfaz
+identity.slot.merienda;Comida;snack;merienda;berenar;interfaz
+identity.slot.cena;Comida;dinner;cena;sopar;interfaz
+identity.scienceTitle;Ciencia;Why it works;Por qué funciona;Per què funciona;interfaz
+identity.sci1;Ciencia;Future-self continuity (Hershfield, UCLA): the more vivid and close your future self feels, the less you discount long-term outcomes. The present-tense narrative narrows that gap.;Continuidad del yo futuro (Hershfield, UCLA): cuanto más vívido y cercano sientes a tu yo futuro, menos descuentas los resultados a largo plazo. La narrativa en presente acorta esa distancia.;Continuïtat del jo futur (Hershfield, UCLA): com més vívid i proper sents el teu jo futur, menys descomptes els resultats a llarg termini. La narrativa en present escurça aquesta distància.;interfaz
+identity.sci2;Ciencia;Self-perception and dissonance (Bem 1972, Festinger 1957): we infer who we are by watching what we do. Each logged proof is behavioural evidence for the new identity.;Autopercepción y disonancia (Bem 1972, Festinger 1957): deducimos quiénes somos observando lo que hacemos. Cada prueba registrada es evidencia conductual de la nueva identidad.;Autopercepció i dissonància (Bem 1972, Festinger 1957): deduïm qui som observant el que fem. Cada prova registrada és evidència conductual de la nova identitat.;interfaz
+identity.sci3;Ciencia;Affect labelling (Lieberman, 2007): putting the urge into words lowers amygdala activity and re-engages the prefrontal cortex.;Etiquetado afectivo (Lieberman, 2007): poner palabras al impulso reduce la actividad de la amígdala y devuelve el control al córtex prefrontal.;Etiquetatge afectiu (Lieberman, 2007): posar paraules a l'impuls redueix l'activitat de l'amígdala i retorna el control al còrtex prefrontal.;interfaz
+identity.sci4;Ciencia;"Implementation intentions (Gollwitzer): deciding ""if X, then Y"" in advance greatly improves goal attainment. That's why each loop carries its pre-set action.";"Intenciones de implementación (Gollwitzer): decidir de antemano ""si X, entonces Y"" mejora mucho el logro de objetivos. Por eso cada bucle lleva su acción ya decidida.";"Intencions d'implementació (Gollwitzer): decidir per endavant ""si X, aleshores Y"" millora molt l'assoliment d'objectius. Per això cada bucle porta la seva acció ja decidida.";interfaz
+identity.sci5;Ciencia;"Habit automaticity (Lally et al., UCL 2009): automaticity grows along a curve that flattens over weeks. The study's average was 66 days, with a wide range (18–254) depending on the person and the habit; 49 days is a working horizon, not a guarantee.";"Automaticidad del hábito (Lally et al., UCL 2009): la automaticidad crece en una curva que se aplana con las semanas. La media del estudio fue de 66 días, con un rango amplio (18–254) según la persona y el hábito; 49 días es un horizonte de trabajo, no una garantía.";"Automaticitat de l'hàbit (Lally et al., UCL 2009): l'automaticitat creix en una corba que s'aplana amb les setmanes. La mitjana de l'estudi va ser de 66 dies, amb un rang ampli (18–254) segons la persona i l'hàbit; 49 dies és un horitzó de treball, no una garantia.";interfaz
+identity.sci6;Ciencia;"The ""identity thermostat"" comes from cybernetics (Maltz 1960; Carver & Scheier 1982): the self-image acts as a set-point that pulls behaviour back to baseline. It's a useful metaphor more than a measured mechanism.";"El ""termostato de identidad"" viene de la cibernética (Maltz 1960; Carver y Scheier 1982): la autoimagen actúa como un punto de consigna que devuelve la conducta a su línea base. Es una metáfora útil más que un mecanismo medido.";"El ""termòstat d'identitat"" ve de la cibernètica (Maltz 1960; Carver i Scheier 1982): l'autoimatge actua com un punt de consigna que retorna la conducta a la seva línia base. És una metàfora útil més que un mecanisme mesurat.";interfaz

@@ -6,6 +6,7 @@ import { StoicJournal } from "@/components/wellness/StoicJournal";
 import { ThermalTimer } from "@/components/wellness/ThermalTimer";
 import { BackCare } from "@/components/wellness/BackCare";
 import { DataManager } from "@/components/wellness/DataManager";
+import { IdentityCare } from "@/components/identity/IdentityCare";
 
 export default function BienestarPage() {
   return (
@@ -23,6 +24,9 @@ export default function BienestarPage() {
           roleKey="care.role"
           textKey="care.roleText"
         />
+
+        {/* Arquitectura de identidad · narrativa, auditoría y micropruebas */}
+        <IdentityCare />
 
         {/* Respiración 3-6 */}
         <Card>

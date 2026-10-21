@@ -5,6 +5,7 @@ import { WeekOverview } from "@/components/dashboard/WeekOverview";
 import { DietToday } from "@/components/dashboard/DietToday";
 import { AntiInflammatory } from "@/components/dashboard/AntiInflammatory";
 import { HowItWorks } from "@/components/dashboard/HowItWorks";
+import { IdentityToday } from "@/components/identity/IdentityToday";
 
 export default function HomePage() {
   return (
@@ -15,6 +16,7 @@ export default function HomePage() {
         subtitleKey="home.subtitle"
         numeral="—"
       />
+      <IdentityToday />
       <StreakBanner />
       <TodayFocus />
       <WeekOverview />
