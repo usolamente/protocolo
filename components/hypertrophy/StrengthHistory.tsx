@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/lib/i18n/useT";
 import { Card } from "@/components/ui/Card";
 import { useProtocolStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,7 @@ interface SessionPoint {
 }
 
 export function StrengthHistory() {
+  const t = useT();
   const log = useProtocolStore((s) => s.log);
   const [open, setOpen] = useState(false);
 
@@ -52,9 +54,9 @@ export function StrengthHistory() {
         aria-expanded={open}
       >
         <div>
-          <p className="eyebrow text-sage-300">Progresión</p>
+          <p className="eyebrow text-sage-300">{t("weights.progression")}</p>
           <h2 className="font-display text-2xl font-light text-bone-50 mt-1 leading-tight">
-            Historial de cargas
+            {t("weights.history")}
           </h2>
         </div>
         <svg
@@ -77,9 +79,7 @@ export function StrengthHistory() {
         <div className="mt-4 animate-fade-up">
           {exercises.length === 0 ? (
             <p className="text-sm text-bone-400 leading-relaxed">
-              Aún no hay registros. A medida que apuntes series en tus
-              entrenamientos, aquí verás cómo evoluciona el peso de cada
-              ejercicio.
+              {t("weights.noRecords")}
             </p>
           ) : (
             <ul className="space-y-5">

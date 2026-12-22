@@ -2,14 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useProtocolStore } from "@/lib/store";
-
-const SERENITY_PROMPT =
-  "Concédeme serenidad para aceptar lo que no puedo cambiar, coraje para cambiar lo que sí puedo, y sabiduría para reconocer la diferencia.";
-
-const STOIC_PROMPT =
-  "Premeditatio malorum — ¿qué obstáculos pueden surgir hoy? ¿Cómo responderé sin perder el centro?";
+import { useT } from "@/lib/i18n/useT";
 
 export function StoicJournal() {
+  const t = useT();
   const today = useProtocolStore((s) => s.getTodayJournal());
   const save = useProtocolStore((s) => s.saveJournal);
 
@@ -38,16 +34,16 @@ export function StoicJournal() {
       {/* Oración de la Serenidad */}
       <div>
         <div className="mb-2 flex items-baseline justify-between">
-          <p className="eyebrow text-sage-300">Oración de la Serenidad</p>
+          <p className="eyebrow text-sage-300">{t("care.serenityEyebrow")}</p>
         </div>
         <blockquote className="font-display italic text-bone-200 text-sm leading-relaxed border-l border-sage-700 pl-3 mb-3">
-          {SERENITY_PROMPT}
+          {t("care.serenityPrompt")}
         </blockquote>
         <textarea
           value={serenity}
           onChange={(e) => setSerenity(e.target.value)}
           rows={3}
-          placeholder="Lo que sí controlo hoy…"
+          placeholder={t("care.serenityPlaceholder")}
           className="resize-none !text-sm leading-relaxed"
         />
       </div>
@@ -57,10 +53,10 @@ export function StoicJournal() {
       {/* Diario estoico */}
       <div>
         <div className="mb-2 flex items-baseline justify-between">
-          <p className="eyebrow text-terra-300">Diario estoico</p>
+          <p className="eyebrow text-terra-300">{t("care.stoicEyebrow")}</p>
         </div>
-        <p className="text-xs text-bone-400 italic leading-relaxed mb-3">
-          {STOIC_PROMPT}
+        <p className="text-xs text-bone-400 leading-relaxed mb-3">
+          {t("care.stoicPrompt")}
         </p>
         <textarea
           value={stoic}
@@ -72,7 +68,7 @@ export function StoicJournal() {
       </div>
 
       <button onClick={handleSave} className="btn btn-primary w-full">
-        {savedFlash ? "✓ Guardado" : "Guardar entrada de hoy"}
+        {savedFlash ? t("care.journalSaved") : t("care.journalSave")}
       </button>
     </div>
   );

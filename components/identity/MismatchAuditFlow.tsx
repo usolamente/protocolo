@@ -89,7 +89,7 @@ export function MismatchAuditFlow({ onClose }: { onClose: () => void }) {
         className="absolute inset-0 bg-ink-950/90 backdrop-blur-sm"
       />
 
-      <div className="relative w-full max-w-md mx-auto bg-ink-900 border border-ink-700 rounded-t-2xl sm:rounded-2xl shadow-pop animate-pop-in overflow-hidden pb-[env(safe-area-inset-bottom)]">
+      <div className="relative w-full max-w-md mx-auto bg-ink-900 border border-ink-700 rounded-t-2xl sm:rounded-2xl animate-pop-in overflow-hidden pb-[env(safe-area-inset-bottom)]">
         <div className="px-5 pt-5 flex items-center justify-between">
           <p className="eyebrow text-terra-300">
             {t("identity.auditTitle")} · {fmt(t("identity.step"), { n: stepNumber })}
@@ -97,7 +97,7 @@ export function MismatchAuditFlow({ onClose }: { onClose: () => void }) {
           <button
             onClick={onClose}
             aria-label={t("common.close")}
-            className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-ink-700 text-bone-300"
+            className="h-11 w-11 inline-flex items-center justify-center rounded-full border border-ink-700 text-bone-300"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
               <path d="M6 6l12 12M18 6L6 18" />

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/useT";
 import { useEffect, useRef, useState } from "react";
 import { cn, formatTime } from "@/lib/utils";
 
@@ -37,6 +38,7 @@ export function ThermalTimer({
   step,
   accent,
 }: Props) {
+  const t = useT();
   const palette = ACCENT_CLASS[accent];
   const [target, setTarget] = useState(defaultSeconds);
   const [remaining, setRemaining] = useState(defaultSeconds);
@@ -133,8 +135,8 @@ export function ThermalTimer({
             <button
               onClick={() => adjust(-step)}
               disabled={running || target <= minSeconds}
-              className="w-8 h-8 border border-ink-700 rounded-sm text-bone-300 hover:border-ink-600 disabled:opacity-30"
-              aria-label="Restar"
+              className="hit w-8 h-8 border border-ink-700 rounded-sm text-bone-300 hover:border-ink-600 disabled:opacity-30"
+              aria-label={t("care.timerLess")}
             >
               −
             </button>
@@ -146,8 +148,8 @@ export function ThermalTimer({
             <button
               onClick={() => adjust(step)}
               disabled={running || target >= maxSeconds}
-              className="w-8 h-8 border border-ink-700 rounded-sm text-bone-300 hover:border-ink-600 disabled:opacity-30"
-              aria-label="Sumar"
+              className="hit w-8 h-8 border border-ink-700 rounded-sm text-bone-300 hover:border-ink-600 disabled:opacity-30"
+              aria-label={t("care.timerMore")}
             >
               +
             </button>
@@ -164,19 +166,20 @@ export function ThermalTimer({
                   palette.border,
                 )}
               >
-                {done ? "Reiniciar" : "Iniciar"}
+                {done ? t("care.timerRestart") : t("care.timerStart")}
               </button>
             ) : (
               <button
                 onClick={pause}
                 className="flex-1 py-2 rounded-sm font-mono text-xs uppercase tracking-widest border border-ink-700 text-bone-200"
               >
-                Pausar
+                {t("care.timerPause")}
               </button>
             )}
             <button
               onClick={reset}
-              className="px-3 py-2 rounded-sm font-mono text-xs uppercase tracking-widest text-bone-400 hover:text-bone-200"
+              aria-label={t("care.timerReset")}
+              className="hit px-3 py-2 rounded-sm font-mono text-xs uppercase tracking-widest text-bone-400 hover:text-bone-200"
             >
               ↻
             </button>

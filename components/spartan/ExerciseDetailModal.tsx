@@ -47,13 +47,13 @@ export function ExerciseDetailModal({
     >
       {/* Backdrop */}
       <button
-        aria-label="Cerrar"
+        aria-label={t("a11y.close")}
         onClick={onClose}
         className="absolute inset-0 bg-ink-950/80 backdrop-blur-sm"
       />
 
       {/* Sheet */}
-      <div className="relative w-full max-w-md mx-auto bg-ink-900 border border-ink-700 rounded-t-2xl sm:rounded-2xl shadow-pop animate-pop-in overflow-hidden">
+      <div className="relative w-full max-w-md mx-auto bg-ink-900 border border-ink-700 rounded-t-2xl sm:rounded-2xl animate-pop-in overflow-hidden">
         {/* Asa de arrastre */}
         <div className="sm:hidden flex justify-center pt-3">
           <span className="h-1 w-10 rounded-full bg-ink-700" />
@@ -70,8 +70,8 @@ export function ExerciseDetailModal({
           </div>
           <button
             onClick={onClose}
-            aria-label="Cerrar"
-            className="shrink-0 h-9 w-9 inline-flex items-center justify-center rounded-full border border-ink-700 text-bone-300 hover:text-bone-100 hover:border-ink-600"
+            aria-label={t("a11y.close")}
+            className="shrink-0 h-11 w-11 inline-flex items-center justify-center rounded-full border border-ink-700 text-bone-300 hover:text-bone-100 hover:border-ink-600"
           >
             <svg
               viewBox="0 0 24 24"
@@ -101,7 +101,7 @@ export function ExerciseDetailModal({
           <div className="flex items-center gap-4">
             <div className="flex-1 rounded-xl bg-ink-850 border border-ink-800 px-4 py-3">
               <p className="font-mono text-[10px] tracking-widest uppercase text-bone-400">
-                Objetivo / ronda
+                {t("spartan.targetRound")}
               </p>
               <p className="numeral text-3xl text-terra-300 tabular mt-0.5">
                 {exercise.reps}
@@ -109,7 +109,7 @@ export function ExerciseDetailModal({
             </div>
             <div className="flex-1 rounded-xl bg-ink-850 border border-ink-800 px-4 py-3">
               <p className="font-mono text-[10px] tracking-widest uppercase text-bone-400">
-                Intervalo
+                {t("spartan.interval")}
               </p>
               <p className="numeral text-3xl text-sage-300 tabular mt-0.5">
                 {exercise.duration}s
@@ -134,14 +134,14 @@ export function ExerciseDetailModal({
             disabled={!onPrev}
             className="btn btn-secondary flex-1 disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            ← Anterior
+            ← {t("common.previous")}
           </button>
           <button
             onClick={onNext}
             disabled={!onNext}
             className="btn btn-secondary flex-1 disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            Siguiente →
+            {t("common.next")} →
           </button>
         </div>
       </div>

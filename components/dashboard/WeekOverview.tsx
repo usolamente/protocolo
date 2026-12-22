@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n/useT";
 import Link from "next/link";
 import { WEEK_PLAN } from "@/lib/data/weekPlan";
 import { cn, currentWeekDay, WEEK_SHORT } from "@/lib/utils";
@@ -17,18 +18,19 @@ const FOCUS_DOT: Record<string, string> = {
 };
 
 export function WeekOverview() {
+  const t = useT();
   const [today, setToday] = useState<WeekDay | null>(null);
   useEffect(() => setToday(currentWeekDay()), []);
 
   return (
     <section className="px-5 py-6">
       <div className="flex items-baseline justify-between mb-4">
-        <p className="eyebrow text-bone-300">Microciclo</p>
+        <p className="eyebrow text-bone-300">{t("week.eyebrow")}</p>
         <Link
           href="/calendario"
           className="font-mono text-xs text-sage-300 hover:text-sage-200"
         >
-          Ver detalle →
+          {t("week.seeDetail")} →
         </Link>
       </div>
       <ol className="grid grid-cols-7 gap-1.5">

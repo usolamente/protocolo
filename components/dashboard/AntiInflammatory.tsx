@@ -8,10 +8,12 @@ import {
 } from "@/lib/data/antiInflammatory";
 import { useProtocolStore } from "@/lib/store";
 import { useTData } from "@/lib/i18n/useTData";
+import { useT } from "@/lib/i18n/useT";
 import { cn } from "@/lib/utils";
 
 export function AntiInflammatory() {
   const td = useTData();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const verbose = useProtocolStore((s) => s.config.verbosity === "verbose");
 
@@ -26,7 +28,7 @@ export function AntiInflammatory() {
           <div className="flex items-center gap-2 min-w-0">
             <span className="h-1.5 w-1.5 rounded-full bg-terra-300" aria-hidden />
             <p className="font-mono text-[10px] tracking-widest uppercase text-terra-300">
-              Enfoque antiinflamatorio
+              {t("home.antiInflammatory")}
             </p>
           </div>
           <svg
@@ -67,9 +69,7 @@ export function AntiInflammatory() {
               ))}
             </ul>
             <p className="text-[11px] text-bone-400 italic leading-relaxed">
-              Principios orientativos basados en nutrición deportiva
-              antiinflamatoria; ajústalos con un dietista si tienes condiciones
-              específicas.
+              {t("diet.antiNote")}
             </p>
           </div>
         )}

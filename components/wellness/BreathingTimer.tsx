@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/useT";
 
 type Phase = "idle" | "in" | "out";
 
 export function BreathingTimer() {
+  const t = useT();
   const [phase, setPhase] = useState<Phase>("idle");
   const [cycleCount, setCycleCount] = useState(0);
   const phaseRef = useRef<Phase>("idle");
@@ -43,7 +45,7 @@ export function BreathingTimer() {
     setPhase("idle");
   };
 
-  const label = phase === "in" ? "Inhala" : phase === "out" ? "Exhala" : "Listo";
+  const label = phase === "in" ? t("care.breathIn") : phase === "out" ? t("care.breathOut") : t("care.breathReady");
   const seconds = phase === "in" ? 3 : phase === "out" ? 6 : null;
 
   return (
@@ -88,7 +90,7 @@ export function BreathingTimer() {
       </div>
 
       <p className="font-mono text-[10px] tracking-widest uppercase text-bone-400 mt-6">
-        Ciclos completados
+        {t("care.breathCycles")}
         <span className="text-sage-300 ml-2 tabular">
           {String(cycleCount).padStart(2, "0")}
         </span>
@@ -97,11 +99,11 @@ export function BreathingTimer() {
       <div className="flex gap-2 mt-6 w-full">
         {phase === "idle" ? (
           <button onClick={start} className="btn btn-primary flex-1">
-            Empezar 3-6
+            {t("care.breathStart")}
           </button>
         ) : (
           <button onClick={stop} className="btn btn-secondary flex-1">
-            Detener
+            {t("care.breathStop")}
           </button>
         )}
       </div>

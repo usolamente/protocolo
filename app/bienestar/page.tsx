@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/lib/i18n/useT";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { ModuleRole } from "@/components/layout/ModuleRole";
@@ -9,6 +12,7 @@ import { DataManager } from "@/components/wellness/DataManager";
 import { IdentityCare } from "@/components/identity/IdentityCare";
 
 export default function BienestarPage() {
+  const t = useT();
   return (
     <>
       <PageHeader
@@ -31,12 +35,12 @@ export default function BienestarPage() {
         {/* Respiración 3-6 */}
         <Card>
           <header className="mb-2">
-            <p className="eyebrow text-sage-300">Respiración 3-6</p>
+            <p className="eyebrow text-sage-300">{t("care.breathEyebrow")}</p>
             <h2 className="font-display text-xl font-light text-bone-50 mt-1">
-              Tono vagal · activación parasimpática
+              {t("care.breathTitle")}
             </h2>
             <p className="text-xs text-bone-300 mt-2 leading-relaxed">
-              Inhala 3 segundos, exhala 6. Reduce la frecuencia cardíaca en reposo y limpia la inercia del sueño antes del entrenamiento.
+              {t("care.breathText")}
             </p>
           </header>
           <BreathingTimer />
@@ -45,9 +49,9 @@ export default function BienestarPage() {
         {/* Diario estoico */}
         <Card>
           <header className="mb-4">
-            <p className="eyebrow text-bone-300">Encuadre cognitivo</p>
+            <p className="eyebrow text-bone-300">{t("care.journalEyebrow")}</p>
             <h2 className="font-display text-xl font-light text-bone-50 mt-1">
-              Diario y serenidad
+              {t("care.journalTitle")}
             </h2>
           </header>
           <StoicJournal />
@@ -56,18 +60,18 @@ export default function BienestarPage() {
         {/* Termoterapia */}
         <Card>
           <header className="mb-4">
-            <p className="eyebrow text-terra-300">Termoterapia</p>
+            <p className="eyebrow text-terra-300">{t("care.thermoEyebrow")}</p>
             <h2 className="font-display text-xl font-light text-bone-50 mt-1">
-              Calor seco · presión hidrostática
+              {t("care.thermoTitle")}
             </h2>
             <p className="text-xs text-bone-300 mt-2 leading-relaxed">
-              Sauna libera HGH y proteínas de choque térmico. Piscina templada (no fría) preserva la vía mTOR de la hipertrofia.
+              {t("care.thermoText")}
             </p>
           </header>
           <div className="space-y-3">
             <ThermalTimer
-              title="Sauna seca"
-              subtitle="12 – 15 minutos · 80–100 °C"
+              title={t("care.saunaTitle")}
+              subtitle={t("care.saunaSub")}
               defaultSeconds={13 * 60}
               minSeconds={5 * 60}
               maxSeconds={20 * 60}
@@ -75,8 +79,8 @@ export default function BienestarPage() {
               accent="sauna"
             />
             <ThermalTimer
-              title="Piscina templada"
-              subtitle="22 – 26 °C · presión hidrostática suave"
+              title={t("care.poolTitle")}
+              subtitle={t("care.poolSub")}
               defaultSeconds={5 * 60}
               minSeconds={60}
               maxSeconds={15 * 60}

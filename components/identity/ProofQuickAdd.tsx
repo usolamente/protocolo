@@ -29,7 +29,7 @@ export function ProofQuickAdd({ onAdded }: { onAdded?: () => void }) {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={t("identity.proofPlaceholder")}
-        className="!text-sm flex-1 min-w-0"
+        className="flex-1 min-w-0"
       />
       <button type="submit" disabled={!text.trim()} className="btn btn-primary shrink-0 !px-4">
         +

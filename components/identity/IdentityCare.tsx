@@ -184,7 +184,7 @@ function NarrativeEditor() {
           value={archetype}
           onChange={(e) => setArchetype(e.target.value)}
           placeholder={t("identity.archetypePlaceholder")}
-          className="!text-sm"
+          className=""
         />
       </div>
 
@@ -196,7 +196,7 @@ function NarrativeEditor() {
           {prompts.map((p) => (
             <li
               key={p}
-              className="rounded-full border border-ink-700 px-2.5 py-1 font-mono text-[10px] text-bone-300"
+              className="hit rounded-full border border-ink-700 px-2.5 py-1 font-mono text-[10px] text-bone-300"
             >
               {t(`identity.prompt${p}`)}
             </li>
@@ -324,7 +324,7 @@ function LoopRow({
       <input
         value={loop[k]}
         onChange={(e) => onSave({ ...loop, [k]: e.target.value })}
-        className="!text-sm mt-1"
+        className="mt-1"
       />
     </label>
   );

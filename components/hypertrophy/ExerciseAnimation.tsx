@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n/useT";
 
 /**
  * Alterna entre los frames (posición inicial/final) cada ~700ms para
@@ -17,15 +18,16 @@ export function ExerciseAnimation({
   className?: string;
 }) {
   const [frame, setFrame] = useState(0);
+  const t = useT();
   const [failed, setFailed] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     if (images.length < 2) return;
-    const t = setInterval(
+    const timer = setInterval(
       () => setFrame((f) => (f + 1) % images.length),
       750,
     );
-    return () => clearInterval(t);
+    return () => clearInterval(timer);
   }, [images.length]);
 
   const allFailed = images.every((_, i) => failed[i]);
@@ -35,7 +37,7 @@ export function ExerciseAnimation({
       <div
         className={`flex items-center justify-center bg-ink-850 text-bone-400 text-xs p-8 ${className}`}
       >
-        Ilustración no disponible sin conexión
+        {t("weights.offlineImg")}
       </div>
     );
   }

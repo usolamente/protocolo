@@ -75,13 +75,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0d0f" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0f" },
     { media: "(prefers-color-scheme: light)", color: "#ede7da" },
   ],
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // Sin maximumScale ni userScalable: el usuario puede ampliar con dos
+  // dedos (WCAG 1.4.4). Los campos usan 16 px para que iOS no haga zoom solo.
   viewportFit: "cover",
 };
 

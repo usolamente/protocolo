@@ -19,7 +19,7 @@ export function BottomNav() {
 
   return (
     <nav
-      aria-label="Navegación principal"
+      aria-label={t("a11y.mainNav")}
       className={cn(
         "fixed bottom-0 inset-x-0 z-40",
         "border-t border-ink-800 bg-ink-950/95 backdrop-blur-md",
@@ -47,7 +47,7 @@ export function BottomNav() {
                     : "text-bone-400 hover:text-bone-200",
                 )}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className="w-6 h-6" />
                 <span
                   className="font-mono text-[10px] tracking-widest uppercase"
                   style={{ letterSpacing: "0.08em" }}

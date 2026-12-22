@@ -45,45 +45,49 @@
   --clay-400: 138 106 79;
   /* sombra + glow de fondo */
   --shadow: 60 50 30;
-  --glow-sage: rgba(94, 110, 72, 0.07);
-  --glow-terra: rgba(181, 88, 47, 0.05);
+  --glow-sage: rgba(94, 110, 72, 0.05);
+  --glow-terra: rgba(181, 88, 47, 0.04);
   color-scheme: light;
 }
 
 .dark {
-  --ink-950: 10 13 15;
-  --ink-900: 16 20 26;
-  --ink-850: 22 27 34;
-  --ink-800: 28 34 41;
-  --ink-700: 37 44 53;
-  --ink-600: 50 58 69;
-  --bone-50: 244 241 234;
-  --bone-100: 232 228 220;
-  --bone-200: 200 196 187;
-  --bone-300: 154 150 141;
-  --bone-400: 110 107 100;
-  --sage-50: 238 241 234;
-  --sage-100: 214 221 201;
-  --sage-200: 180 191 161;
-  --sage-300: 148 163 125;
-  --sage-400: 124 139 108;
-  --sage-500: 99 115 84;
-  --sage-600: 76 90 64;
-  --sage-700: 58 70 49;
-  --sage-800: 42 51 36;
-  --sage-900: 28 35 26;
-  --terra-50: 247 233 223;
-  --terra-100: 237 208 188;
-  --terra-200: 221 168 134;
-  --terra-300: 196 114 74;
-  --terra-400: 168 91 54;
-  --terra-500: 138 72 39;
-  --terra-600: 106 54 29;
-  --terra-700: 74 38 21;
-  --clay-400: 155 125 99;
+  /* Neutros cálidos según DESIGN.md (ink = fondos, bone = texto) */
+  --ink-950: 14 14 15;
+  --ink-900: 20 20 22;
+  --ink-850: 28 28 30;
+  --ink-800: 38 38 42;
+  --ink-700: 58 58 62;
+  --ink-600: 82 82 87;
+  --bone-50: 250 247 240;
+  --bone-100: 238 232 220;
+  --bone-200: 220 213 199;
+  --bone-300: 180 172 158;
+  --bone-400: 140 132 118;
+  /* sage — calma, vitalidad */
+  --sage-50: 238 244 238;
+  --sage-100: 222 234 222;
+  --sage-200: 200 220 200;
+  --sage-300: 170 200 170;
+  --sage-400: 140 175 140;
+  --sage-500: 110 145 112;
+  --sage-600: 82 112 88;
+  --sage-700: 52 78 62;
+  --sage-800: 34 56 45;
+  --sage-900: 20 40 32;
+  /* terra — esfuerzo, metabolismo */
+  --terra-50: 248 234 224;
+  --terra-100: 240 212 192;
+  --terra-200: 230 180 150;
+  --terra-300: 220 160 120;
+  --terra-400: 200 130 90;
+  --terra-500: 165 100 65;
+  --terra-600: 118 70 46;
+  --terra-700: 78 46 32;
+  /* clay — saltado, avisos */
+  --clay-400: 190 100 90;
   --shadow: 0 0 0;
-  --glow-sage: rgba(124, 139, 108, 0.08);
-  --glow-terra: rgba(196, 114, 74, 0.05);
+  --glow-sage: rgba(140, 175, 140, 0.05);
+  --glow-terra: rgba(200, 130, 90, 0.04);
   color-scheme: dark;
 }
 
@@ -152,16 +156,22 @@ body {
   font-weight: 300;
 }
 
+/* Títulos: Fraunces cursiva light siempre (DESIGN.md). Nunca serif en negrita. */
+.font-display {
+  font-style: italic;
+  font-weight: 300;
+}
+
 /* Tipografía micro caps */
 .eyebrow {
   font-family: var(--font-mono), monospace;
   font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: rgb(var(--bone-300));
 }
 
-/* ── Botones (píldora, más desenfadados) ───────────────── */
+/* ── Botones (píldora mono, decisión 2026-11: se mantiene) ── */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -173,22 +183,21 @@ body {
   text-transform: uppercase;
   padding: 0.8rem 1.4rem;
   border-radius: 999px;
-  transition: transform 0.16s ease, background 0.18s ease,
-    border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.15s ease, background 0.15s ease,
+    border-color 0.15s ease, color 0.15s ease;
   border: 1px solid transparent;
   cursor: pointer;
 }
 .btn:active {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 
 .btn-primary {
   background: rgb(var(--sage-400));
   color: rgb(var(--ink-950));
-  box-shadow: 0 8px 20px -10px rgb(var(--sage-400) / 0.7);
 }
 .dark .btn-primary {
-  color: #0a0d0f;
+  color: #0e0e0f;
 }
 .btn-primary:hover {
   background: rgb(var(--sage-300));
@@ -196,16 +205,17 @@ body {
 .btn-primary:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  box-shadow: none;
 }
 
 .btn-energy {
-  background: rgb(var(--terra-300));
-  color: #fff;
-  box-shadow: 0 8px 20px -10px rgb(var(--terra-300) / 0.7);
+  background: rgb(var(--terra-400));
+  color: rgb(var(--ink-950));
+}
+.dark .btn-energy {
+  color: #0e0e0f;
 }
 .btn-energy:hover {
-  background: rgb(var(--terra-400));
+  background: rgb(var(--terra-300));
 }
 
 .btn-secondary {
@@ -240,9 +250,11 @@ select {
   border: 1px solid rgb(var(--ink-700));
   color: rgb(var(--bone-100));
   font-family: var(--font-mono), monospace;
+  /* 16 px mínimo: por debajo, Safari en iPhone amplía la página al escribir. */
+  font-size: max(16px, 1rem);
   padding: 0.7rem 0.95rem;
-  border-radius: 0.7rem;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   width: 100%;
 }
 input:focus,
@@ -267,7 +279,7 @@ input[type="number"]::-webkit-inner-spin-button {
   width: 1.6rem;
   height: 1.6rem;
   border: 2px solid rgb(var(--ink-700));
-  border-radius: 0.55rem;
+  border-radius: 0.375rem;
   background: rgb(var(--ink-850));
   cursor: pointer;
   position: relative;
@@ -293,7 +305,7 @@ input[type="number"]::-webkit-inner-spin-button {
   transform: rotate(45deg);
 }
 .dark .check:checked::after {
-  border-color: #0a0d0f;
+  border-color: #0e0e0f;
 }
 
 /* Espacio para BottomNav */
@@ -304,4 +316,33 @@ input[type="number"]::-webkit-inner-spin-button {
 /* Sin scroll del body cuando hay modal */
 .no-scroll {
   overflow: hidden;
+}
+
+/* ── Zona táctil mínima de 44 px ───────────────────────────
+   Para controles pequeños por diseño: amplía el área que responde
+   al dedo sin cambiar cómo se ven. */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* ── Reducir movimiento ───────────────────────────────────
+   Si el usuario lo pide en Ajustes del iPhone (Accesibilidad →
+   Movimiento), se apagan animaciones y transiciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

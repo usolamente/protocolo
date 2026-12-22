@@ -66,27 +66,23 @@ const config: Config = {
         xs: ["0.75rem", { lineHeight: "1.1rem" }],
       },
       letterSpacing: {
-        widest: "0.18em",
+        widest: "0.15em",
       },
       borderRadius: {
-        // Friendlier, rounder corners
-        sm: "0.5rem",
-        DEFAULT: "0.75rem",
-        md: "0.875rem",
-        lg: "1.1rem",
-        xl: "1.4rem",
-        "2xl": "1.75rem",
-      },
-      boxShadow: {
-        soft: "0 1px 2px rgb(var(--shadow) / 0.04), 0 8px 24px -12px rgb(var(--shadow) / 0.18)",
-        pop: "0 2px 6px rgb(var(--shadow) / 0.06), 0 18px 40px -16px rgb(var(--shadow) / 0.28)",
+        // DESIGN.md: 6px chips, 12px tarjetas, 999px píldoras
+        sm: "0.375rem",
+        DEFAULT: "0.5rem",
+        md: "0.5rem",
+        lg: "0.625rem",
+        xl: "0.75rem",
+        "2xl": "0.75rem",
       },
       animation: {
         "breath-in": "breathIn 3s ease-in-out forwards",
         "breath-out": "breathOut 6s ease-in-out forwards",
-        "fade-up": "fadeUp 0.5s ease-out forwards",
-        "pulse-soft": "pulseSoft 2.4s ease-in-out infinite",
-        "pop-in": "popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+        "fade-up": "fadeUp 0.2s ease-out forwards",
+        "pulse-soft": "pulseSoft 4s ease-in-out infinite",
+        "pop-in": "popIn 0.3s ease-out forwards",
       },
       keyframes: {
         breathIn: {
@@ -98,16 +94,16 @@ const config: Config = {
           "100%": { transform: "scale(0.55)", opacity: "0.55" },
         },
         fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(8px)" },
+          "0%": { opacity: "0", transform: "translateY(16px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         pulseSoft: {
           "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.55" },
+          "50%": { opacity: "0.7" },
         },
         popIn: {
-          "0%": { opacity: "0", transform: "translateY(12px) scale(0.97)" },
-          "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
     },

@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useT } from "@/lib/i18n/useT";
+import { fmt } from "@/lib/i18n/dictionary";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ChallengeDayRow } from "@/components/challenge/ChallengeDayRow";
 import { Card } from "@/components/ui/Card";
@@ -9,6 +12,7 @@ import { useProtocolStore } from "@/lib/store";
 import { CHALLENGE_PLAN } from "@/lib/data/challengePlan";
 
 export default function RetoPage() {
+  const t = useT();
   const [mounted, setMounted] = useState(false);
   const startDate = useProtocolStore((s) => s.challengeStartDate);
   const start = useProtocolStore((s) => s.startChallenge);
@@ -53,7 +57,7 @@ export default function RetoPage() {
         <Card>
           <div className="flex items-end justify-between mb-3">
             <div>
-              <p className="eyebrow text-bone-300">Progreso global</p>
+              <p className="eyebrow text-bone-300">{t("challenge.globalProgress")}</p>
               <p className="font-display text-3xl text-bone-50 mt-1 leading-none">
                 {completedSlots}
                 <span className="text-bone-400 text-lg">/{totalSlots}</span>
@@ -73,27 +77,39 @@ export default function RetoPage() {
           <div className="mt-4 flex flex-col gap-2">
             {!startDate ? (
               <button onClick={start} className="btn btn-primary">
-                Iniciar reto hoy
+                {t("challenge.startToday")}
               </button>
             ) : (
               <div className="flex items-center justify-between">
                 <p className="text-xs text-bone-300">
-                  Día <span className="text-sage-300 font-mono tabular">{currentDay}</span> de 30
+                  {fmt(t("challenge.dayOf"), { day: currentDay ?? 1 })}
                 </p>
                 <button
                   onClick={() => {
-                    if (confirm("¿Reiniciar todo el reto? Esto borra el progreso.")) {
+                    if (confirm(t("challenge.resetConfirm"))) {
                       reset();
                     }
                   }}
                   className="btn btn-ghost text-[10px]"
                 >
-                  Reiniciar
+                  {t("common.reset")}
                 </button>
               </div>
             )}
           </div>
         </Card>
+
+        {/* Prototipo: reto Cindy contado con la cámara */}
+        <Link
+          href="/reto/camara"
+          className="block rounded-xl border border-sage-300/40 bg-ink-900 p-5 transition-colors hover:border-sage-300"
+        >
+          <p className="eyebrow text-sage-300">{t("camera.cardEyebrow")}</p>
+          <p className="font-display text-2xl font-light text-bone-50 mt-1">
+            {t("camera.cardTitle")} <span aria-hidden>→</span>
+          </p>
+          <p className="text-sm text-bone-300 mt-2">{t("camera.cardText")}</p>
+        </Link>
 
         {/* Matriz */}
         <ol className="space-y-2.5">

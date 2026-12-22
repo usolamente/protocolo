@@ -2,6 +2,14 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import {
+  STORE_VERSION,
+  looksLikeBackup,
+  readShopping,
+  sanitizeData,
+  writeShopping,
+  type PersistedData,
+} from "./persistence";
 import type {
   ChallengeExercise,
   ChallengeProgress,
@@ -106,6 +114,21 @@ const EMPTY_IDENTITY: IdentityData = {
   audits: [],
   proofs: [],
 };
+
+function pickData(s: ProtocolState): PersistedData {
+  return {
+    challenge: s.challenge as PersistedData["challenge"],
+    challengeStartDate: s.challengeStartDate,
+    spartanCompletedSessions: s.spartanCompletedSessions,
+    log: s.log,
+    journal: s.journal,
+    activities: s.activities,
+    mealStatus: s.mealStatus,
+    config: s.config,
+    hiddenItems: s.hiddenItems,
+    identity: s.identity,
+  };
+}
 
 function nowHHMM(): string {
   const d = new Date();
@@ -365,7 +388,7 @@ export const useProtocolStore = create<ProtocolState>()(
         const s = get();
         const payload = {
           app: "protocolo",
-          version: 1,
+          version: STORE_VERSION,
           exportedAt: new Date().toISOString(),
           data: {
             challenge: s.challenge,
@@ -378,6 +401,7 @@ export const useProtocolStore = create<ProtocolState>()(
             config: s.config,
             hiddenItems: s.hiddenItems,
             identity: s.identity,
+            shopping: readShopping(),
           },
         };
         return JSON.stringify(payload, null, 2);
@@ -385,25 +409,17 @@ export const useProtocolStore = create<ProtocolState>()(
 
       importData: (json) => {
         try {
-          const parsed = JSON.parse(json);
-          const d = parsed?.data ?? parsed;
-          if (typeof d !== "object" || d === null) return false;
-          set((state) => ({
-            challenge: d.challenge ?? state.challenge,
-            challengeStartDate:
-              d.challengeStartDate ?? state.challengeStartDate,
-            spartanCompletedSessions:
-              d.spartanCompletedSessions ?? state.spartanCompletedSessions,
-            log: Array.isArray(d.log) ? d.log : state.log,
-            journal: Array.isArray(d.journal) ? d.journal : state.journal,
-            activities: d.activities ?? state.activities,
-            mealStatus: d.mealStatus ?? state.mealStatus,
-            config: d.config ?? state.config,
-            hiddenItems: d.hiddenItems ?? state.hiddenItems,
-            identity: d.identity
-              ? { ...EMPTY_IDENTITY, ...d.identity }
-              : state.identity,
-          }));
+          const parsed: unknown = JSON.parse(json);
+          if (!looksLikeBackup(parsed)) return false;
+          const d = (parsed as { data?: unknown }).data ?? parsed;
+          set((state) => {
+            const clean = sanitizeData(d, pickData(state));
+            return {
+              ...clean,
+              challenge: clean.challenge as ChallengeProgress,
+            };
+          });
+          writeShopping((d as { shopping?: unknown }).shopping);
           return true;
         } catch {
           return false;
@@ -545,6 +561,21 @@ export const useProtocolStore = create<ProtocolState>()(
     }),
     {
       name: "protocolo-store-v2",
+      // Súbela en lib/persistence.ts cuando cambie la forma de los datos.
+      version: STORE_VERSION,
+      // Datos de una versión anterior: se limpian campo a campo y lo que
+      // falte toma el valor por defecto, en vez de romper la app.
+      migrate: (persisted) => persisted as ProtocolState,
+      merge: (persisted, current) => {
+        const clean = sanitizeData(persisted, pickData(current));
+        return {
+          ...current,
+          ...clean,
+          challenge: clean.challenge as ChallengeProgress,
+        };
+      },
+      // Solo se guardan los datos, nunca las funciones.
+      partialize: (s) => pickData(s),
       storage: createJSONStorage(() => {
         if (typeof window === "undefined") {
           // SSR fallback no-op

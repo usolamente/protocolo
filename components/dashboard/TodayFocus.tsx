@@ -6,6 +6,8 @@ import { Card, CardEyebrow, CardTitle } from "@/components/ui/Card";
 import { WEEK_PLAN } from "@/lib/data/weekPlan";
 import { currentWeekDay, WEEK_LABELS } from "@/lib/utils";
 import { useTData } from "@/lib/i18n/useTData";
+import { useT } from "@/lib/i18n/useT";
+import { fmt } from "@/lib/i18n/dictionary";
 import type { WeekDay } from "@/lib/types";
 
 const FOCUS_COLOR: Record<string, string> = {
@@ -20,6 +22,7 @@ const FOCUS_COLOR: Record<string, string> = {
 
 export function TodayFocus() {
   const td = useTData();
+  const t = useT();
   const [today, setToday] = useState<WeekDay | null>(null);
 
   useEffect(() => {
@@ -29,7 +32,7 @@ export function TodayFocus() {
   if (!today) {
     return (
       <Card className="mx-5">
-        <p className="text-bone-400 text-sm">Cargando…</p>
+        <p className="text-bone-400 text-sm">{t("common.loading")}</p>
       </Card>
     );
   }
@@ -39,9 +42,9 @@ export function TodayFocus() {
 
   return (
     <Link
-      href="/hipertrofia"
+      href="/entreno"
       className="block mx-5 group"
-      aria-label={`Ver entrenamiento de ${WEEK_LABELS[today]}`}
+      aria-label={fmt(t("a11y.viewTraining"), { day: td(WEEK_LABELS[today]) })}
     >
       <Card className="group-hover:border-sage-700">
         <div className="flex items-start justify-between mb-3">
@@ -76,7 +79,7 @@ export function TodayFocus() {
             {plan.exercises.length} ejercicios
           </span>
           <span className="font-mono text-xs text-sage-300 group-hover:translate-x-1 transition-transform">
-            Abrir →
+            {t("common.open")} →
           </span>
         </div>
       </Card>

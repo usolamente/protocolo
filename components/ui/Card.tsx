@@ -11,8 +11,8 @@ export function Card({ children, className, as: As = "div" }: CardProps) {
   return (
     <As
       className={cn(
-        "relative bg-ink-900/70 backdrop-blur-sm border border-ink-800 rounded-2xl p-5 shadow-soft",
-        "transition-colors hover:border-ink-700",
+        "relative bg-ink-900 border border-ink-800 rounded-xl p-5",
+        "transition-colors duration-150 hover:border-ink-700",
         className,
       )}
     >

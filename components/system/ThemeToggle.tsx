@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n/useT";
 
 type Theme = "light" | "dark";
 
@@ -13,6 +14,7 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const t = useT();
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
@@ -33,8 +35,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={isDark ? "Cambiar a modo día" : "Cambiar a modo noche"}
-      className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-700 bg-ink-850 text-bone-200 transition-colors hover:border-sage-400 hover:text-sage-300 ${className}`}
+      aria-label={isDark ? t("a11y.toLight") : t("a11y.toDark")}
+      className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-700 bg-ink-850 text-bone-200 transition-colors hover:border-sage-400 hover:text-sage-300 ${className}`}
     >
       {isDark ? (
         // Luna

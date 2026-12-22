@@ -1,8 +1,10 @@
 "use client";
 
 import { useProtocolStore } from "@/lib/store";
+import { useT } from "@/lib/i18n/useT";
 
 export function VerbosityToggle({ className = "" }: { className?: string }) {
+  const t = useT();
   const verbosity = useProtocolStore((s) => s.config.verbosity);
   const toggle = useProtocolStore((s) => s.toggleVerbosity);
   const isVerbose = verbosity === "verbose";
@@ -12,10 +14,10 @@ export function VerbosityToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label={
-        isVerbose ? "Modo directo (ocultar explicaciones)" : "Modo guiado (mostrar explicaciones)"
+        isVerbose ? t("a11y.toDirect") : t("a11y.toGuided")
       }
-      title={isVerbose ? "Explicaciones visibles" : "Explicaciones ocultas"}
-      className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-700 bg-ink-850 text-bone-200 transition-colors hover:border-sage-400 hover:text-sage-300 ${className}`}
+      title={isVerbose ? t("a11y.explOn") : t("a11y.explOff")}
+      className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-700 bg-ink-850 text-bone-200 transition-colors hover:border-sage-400 hover:text-sage-300 ${className}`}
     >
       {isVerbose ? (
         // Bombilla — guiado

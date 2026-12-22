@@ -6,11 +6,13 @@ import { BACK_ROUTINE, BACK_DISCLAIMER, POSTURE_HABITS } from "@/lib/data/backRo
 import { getBackIllustration } from "@/lib/data/backIllustrations";
 import { useProtocolStore } from "@/lib/store";
 import { useTData } from "@/lib/i18n/useTData";
+import { useT } from "@/lib/i18n/useT";
 import { cn } from "@/lib/utils";
 import type { BackExercise, BackPhase } from "@/lib/data/backRoutine";
 
 export function BackCare() {
   const td = useTData();
+  const t = useT();
   const verbosity = useProtocolStore((s) => s.config.verbosity);
   const verbose = verbosity === "verbose";
   const [openPhase, setOpenPhase] = useState<string | null>("respiracion");
@@ -19,15 +21,13 @@ export function BackCare() {
   return (
     <Card as="section">
       <header className="mb-4">
-        <p className="eyebrow text-sage-300">Salud postural</p>
+        <p className="eyebrow text-sage-300">{t("care.postureEyebrow")}</p>
         <h2 className="font-display text-2xl font-light text-bone-50 mt-1 leading-tight">
-          Cuidado de espalda
+          {t("care.backTitle")}
         </h2>
         {verbose && (
           <p className="text-xs text-bone-300 mt-2 leading-relaxed">
-            Rutina progresiva en cuatro fases: despierta el control pélvico,
-            moviliza, refuerza el core con la lógica de McGill y corrige la
-            postura dorsal. Hazla entera o por fases sueltas.
+            {t("care.backIntro")}
           </p>
         )}
       </header>
@@ -54,7 +54,7 @@ export function BackCare() {
           aria-expanded={showHabits}
         >
           <span className="font-mono text-[11px] tracking-widest uppercase text-sage-300">
-            Higiene postural · hábitos
+            {t("care.postureHabits")}
           </span>
           <svg
             viewBox="0 0 24 24"

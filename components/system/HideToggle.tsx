@@ -2,6 +2,7 @@
 
 import { useProtocolStore } from "@/lib/store";
 import { ADHERENCE_MAP } from "@/lib/data/config";
+import { useT } from "@/lib/i18n/useT";
 
 /**
  * Botón para ocultar/mostrar una rutina. Su disponibilidad depende del modo
@@ -20,6 +21,7 @@ export function HideToggle({
   itemKey: string;
   groupKeys: string[];
 }) {
+  const t = useT();
   const adherence = useProtocolStore((s) => s.config.adherence);
   const hiddenItems = useProtocolStore((s) => s.hiddenItems);
   const toggleHidden = useProtocolStore((s) => s.toggleHidden);
@@ -39,15 +41,15 @@ export function HideToggle({
     <button
       onClick={() => !disabled && toggleHidden(itemKey)}
       disabled={disabled}
-      aria-label={hidden ? "Mostrar de nuevo" : "Ocultar esta rutina"}
+      aria-label={hidden ? t("a11y.showAgain") : t("a11y.hideRoutine")}
       title={
         disabled
           ? `Límite de ${profile.hideLimit} ocultos en modo ${profile.label}`
           : hidden
-            ? "Mostrar"
-            : "Ocultar"
+            ? t("a11y.showAgain")
+            : t("a11y.hideRoutine")
       }
-      className={`shrink-0 h-7 w-7 inline-flex items-center justify-center rounded-full border transition-colors ${
+      className={`relative shrink-0 h-7 w-7 inline-flex after:absolute after:-inset-2 after:content-[''] items-center justify-center rounded-full border transition-colors ${
         disabled
           ? "border-ink-800 text-ink-700 cursor-not-allowed"
           : hidden

@@ -5,11 +5,13 @@ import { Card } from "@/components/ui/Card";
 import { getWeeklyShopping, WEEK_VARIANT_LABELS, weekOfMonthIndex } from "@/lib/data/diet";
 import { cn } from "@/lib/utils";
 import { useTData } from "@/lib/i18n/useTData";
+import { useT } from "@/lib/i18n/useT";
 
 const STORAGE_KEY = "protocolo-shopping";
 
 export function ShoppingList({ embedded = false }: { embedded?: boolean }) {
   const td = useTData();
+  const t = useT();
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [hydrated, setHydrated] = useState(false);
   const [variant, setVariant] = useState(0);
@@ -62,9 +64,9 @@ export function ShoppingList({ embedded = false }: { embedded?: boolean }) {
       ) : (
         <div className="flex items-start justify-between mb-1">
           <div>
-            <p className="eyebrow text-sage-300">Lista de la compra</p>
+            <p className="eyebrow text-sage-300">{t("week.shopping")}</p>
             <h2 className="font-display text-2xl font-light text-bone-50 mt-1 leading-tight">
-              Ingredientes de la semana
+              {t("week.shoppingSub")}
             </h2>
             <p className="font-mono text-[10px] tracking-widest uppercase text-bone-400 mt-1.5">
               {td(WEEK_VARIANT_LABELS[variant])}
@@ -85,7 +87,7 @@ export function ShoppingList({ embedded = false }: { embedded?: boolean }) {
             onClick={reset}
             className="font-mono text-[11px] text-bone-400 hover:text-bone-200"
           >
-            Reiniciar
+            {t("common.reset")}
           </button>
         )}
       </div>

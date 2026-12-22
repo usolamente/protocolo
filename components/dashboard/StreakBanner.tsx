@@ -22,12 +22,9 @@ export function StreakBanner() {
 
   return (
     <section className="px-5 pt-2">
-      <div className="flex items-center gap-3 rounded-2xl border border-terra-300/30 bg-terra-300/5 px-4 py-3">
-        <span className="text-2xl" aria-hidden>
-          🔥
-        </span>
+      <div className="flex items-center gap-3 rounded-xl border border-sage-300/30 bg-sage-900/20 px-4 py-3">
         <div>
-          <p className="numeral text-2xl text-terra-300 tabular leading-none">
+          <p className="numeral text-2xl text-sage-300 tabular leading-none">
             {streak}
             <span className="text-sm text-bone-300 ml-1.5 font-sans not-italic">
               {streak === 1 ? t("common.day") : t("common.days")}{" "}

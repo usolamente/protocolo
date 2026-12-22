@@ -8,16 +8,16 @@
  * Subir CACHE_VERSION fuerza invalidación tras un deploy.
  */
 
-const CACHE_VERSION = "protocolo-v24";
+const CACHE_VERSION = "protocolo-v28";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const PRECACHE_ROUTES = [
   "/",
+  "/entreno",
   "/calendario",
   "/reto",
-  "/spartan",
-  "/hipertrofia",
+  "/reto/camara",
   "/bienestar",
   "/manifest.json",
   "/icons/apple-touch-icon.png",
@@ -64,6 +64,7 @@ const isStaticAsset = (url) => {
     path.startsWith("/_next/") ||
     path.startsWith("/icons/") ||
     path.startsWith("/spartan/") ||
+    path.startsWith("/exercises/") ||
     /\.(?:css|js|woff2?|ttf|png|jpg|jpeg|svg|webp|ico|json)$/i.test(path)
   );
 };

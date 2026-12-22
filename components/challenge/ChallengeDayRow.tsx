@@ -3,17 +3,19 @@
 import { useProtocolStore } from "@/lib/store";
 import type { ChallengeDayTarget, ChallengeExercise } from "@/lib/types";
 import { cn, num } from "@/lib/utils";
+import { useT } from "@/lib/i18n/useT";
+import { fmt } from "@/lib/i18n/dictionary";
 
 interface Props {
   target: ChallengeDayTarget;
   isToday: boolean;
 }
 
-const LABELS: Record<ChallengeExercise, string> = {
-  squats: "Sentadillas",
-  plank: "Plancha",
-  pushups: "Flexiones",
-  crunches: "Abdominales",
+const LABEL_KEYS: Record<ChallengeExercise, string> = {
+  squats: "challenge.ex.squats",
+  plank: "challenge.ex.plank",
+  pushups: "challenge.ex.pushups",
+  crunches: "challenge.ex.crunches",
 };
 
 function formatTarget(ex: ChallengeExercise, t: ChallengeDayTarget): string {
@@ -32,6 +34,7 @@ function formatTarget(ex: ChallengeExercise, t: ChallengeDayTarget): string {
 }
 
 export function ChallengeDayRow({ target, isToday }: Props) {
+  const t = useT();
   const dayProgress = useProtocolStore((s) => s.challenge[target.day]);
   const toggle = useProtocolStore((s) => s.toggleChallenge);
   const progress = dayProgress ?? {};
@@ -51,10 +54,10 @@ export function ChallengeDayRow({ target, isToday }: Props) {
         </span>
         <div className="flex-1">
           <p className="font-mono text-xs tracking-widest uppercase text-clay-400">
-            Descanso obligatorio
+            {t("challenge.restDay")}
           </p>
           <p className="text-xs text-bone-400 mt-0.5 italic">
-            Supercompensación · sin volumen
+            {t("challenge.restSub")}
           </p>
         </div>
         <RestIcon className="w-4 h-4 text-clay-400" />
@@ -96,13 +99,13 @@ export function ChallengeDayRow({ target, isToday }: Props) {
           const done = !!progress[ex];
           return (
             <li key={ex}>
-              <label className="flex items-center gap-3 py-2.5 px-4 cursor-pointer hover:bg-ink-900/50">
+              <label className="flex items-center gap-3 min-h-11 py-2.5 px-4 cursor-pointer hover:bg-ink-900/50">
                 <input
                   type="checkbox"
                   className="check"
                   checked={done}
                   onChange={() => toggle(target.day, ex)}
-                  aria-label={`Marcar ${LABELS[ex]} día ${target.day}`}
+                  aria-label={fmt(t("a11y.markChallenge"), { ex: t(LABEL_KEYS[ex]), day: target.day })}
                 />
                 <span
                   className={cn(
@@ -110,7 +113,7 @@ export function ChallengeDayRow({ target, isToday }: Props) {
                     done ? "text-bone-400 line-through" : "text-bone-100",
                   )}
                 >
-                  {LABELS[ex]}
+                  {t(LABEL_KEYS[ex])}
                 </span>
                 <span
                   className={cn(

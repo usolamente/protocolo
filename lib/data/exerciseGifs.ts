@@ -1,9 +1,10 @@
 /**
  * Mapeo de los ejercicios del plan (weekPlan) a ilustraciones de demostración
  * de free-exercise-db (https://github.com/yuhonas/free-exercise-db),
- * un dataset de DOMINIO PÚBLICO. Las imágenes se enlazan directamente desde
- * GitHub (raw) — no se empaquetan en la app — y el service worker las cachea
- * tras la primera carga con conexión.
+ * un dataset publicado como dominio público (Unlicense). Las imágenes van
+ * copiadas en public/exercises para no depender de GitHub; el service worker
+ * las cachea tras la primera carga. El repositorio no documenta el origen de
+ * las fotos: antes de vender la app hay que sustituirlas por imágenes propias.
  *
  * Cada entrada tiene 1-2 frames (posición inicial / final) que la ficha
  * alterna para simular el movimiento, como un gif.
@@ -13,8 +14,9 @@
  * ficha muestra solo el texto.
  */
 
-const BASE =
-  "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises";
+// Copias locales en public/exercises (antes se enlazaban desde GitHub raw).
+// Licencia del dataset: public/exercises/LICENSE-free-exercise-db.txt
+const BASE = "/exercises";
 
 const frames = (id: string, n = 2): string[] =>
   Array.from({ length: n }, (_, i) => `${BASE}/${id}/${i}.jpg`);
@@ -45,8 +47,8 @@ export const EXERCISE_GIFS: Record<string, ExerciseGif> = {
   // ── Miércoles · calistenia ──
   "wed-plank-challenge": { ref: "Plank", images: frames("Plank", 1) },
   "wed-aus-pullups": { ref: "Inverted Row", images: frames("Inverted_Row") },
-  "wed-pike-pushups": { ref: "Pike Pushup", images: frames("Pushups_-_Close_Triceps_Position") },
-  "wed-cossack": { ref: "Cossack Squat / Side Lunge", images: frames("Side_Lunge") },
+  "wed-pike-pushups": { ref: "Pike Pushup (handstand push-up)", images: frames("Handstand_Push-Ups") },
+  "wed-cossack": { ref: "Cossack Squat / Side Lunge", images: frames("Barbell_Side_Split_Squat") },
 
   // ── Jueves · potencia ──
   "thu-weighted-pullups": { ref: "Weighted Pull-Up", images: frames("Pullups") },

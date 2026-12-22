@@ -41,7 +41,7 @@ export function SizeToggle({ className = "" }: { className?: string }) {
       onClick={cycle}
       aria-label={`${t("size.label")}: ${t(`size.${size}`)}`}
       title={`${t("size.label")}: ${t(`size.${size}`)}`}
-      className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-700 bg-ink-850 text-bone-200 transition-colors hover:border-sage-400 hover:text-sage-300 ${className}`}
+      className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-700 bg-ink-850 text-bone-200 transition-colors hover:border-sage-400 hover:text-sage-300 ${className}`}
     >
       <svg
         viewBox="0 0 24 24"

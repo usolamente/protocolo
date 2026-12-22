@@ -10,6 +10,9 @@ import type { SpartanLevel } from "@/lib/types";
 import { useProtocolStore } from "@/lib/store";
 import { useT } from "@/lib/i18n/useT";
 import { cn, formatTime, num } from "@/lib/utils";
+import { fmt } from "@/lib/i18n/dictionary";
+import { beep, unlockAudio } from "@/lib/training/session";
+import { Portal } from "@/components/ui/Portal";
 
 type Phase = "idle" | "exercise" | "rest" | "done";
 
@@ -57,6 +60,32 @@ export function SpartanRunner({ level }: { level: SpartanLevel }) {
     };
   }, [state.phase, paused, cfg.sets]);
 
+  // Avisos sonoros: 3-2-1 al final de cada intervalo y cambio de fase.
+  useEffect(() => {
+    if (state.phase !== "exercise" && state.phase !== "rest") return;
+    if (paused) return;
+    if (state.remaining <= 3 && state.remaining >= 1) beep(660, 90);
+  }, [state.remaining, state.phase, paused]);
+  useEffect(() => {
+    if (state.phase === "exercise") beep(1046, 180);
+    if (state.phase === "rest") beep(523, 300);
+    if (state.phase === "done") beep(1046, 200, 3);
+  }, [state.phase, state.exIndex]);
+
+  // Pantalla encendida durante el circuito.
+  const active = state.phase === "exercise" || state.phase === "rest";
+  useEffect(() => {
+    if (!active) return;
+    let lock: { release(): Promise<void> } | null = null;
+    const nav = navigator as Navigator & {
+      wakeLock?: { request(type: "screen"): Promise<{ release(): Promise<void> }> };
+    };
+    nav.wakeLock?.request("screen").then((l) => (lock = l)).catch(() => {});
+    return () => {
+      lock?.release().catch(() => {});
+    };
+  }, [active]);
+
   // Cuando entra en done, registrar sesión
   useEffect(() => {
     if (state.phase === "done") {
@@ -65,6 +94,7 @@ export function SpartanRunner({ level }: { level: SpartanLevel }) {
   }, [state.phase, registerSession]);
 
   const start = () => {
+    unlockAudio();
     setState({
       phase: "exercise",
       setIndex: 0,
@@ -87,13 +117,13 @@ export function SpartanRunner({ level }: { level: SpartanLevel }) {
   if (state.phase === "idle") {
     return (
       <div className="text-center">
-        <p className="eyebrow text-bone-300 mb-2">Nivel seleccionado</p>
+        <p className="eyebrow text-bone-300 mb-2">{t("spartan.selectedLevel")}</p>
         <p className="font-display text-5xl font-light text-bone-50">
           {cfg.label}
         </p>
         <p className="text-sm text-bone-400 mt-2">{cfg.note}</p>
         <p className="mt-6 text-xs text-bone-400 max-w-xs mx-auto leading-relaxed">
-          15 ejercicios · 30 s cada uno · descanso automático de hasta {SPARTAN_REST_MAX}s entre rondas
+          {fmt(t("spartan.summary"), { n: SPARTAN_CIRCUIT.length, rest: SPARTAN_REST_MAX })}
         </p>
         <button onClick={start} className="btn btn-primary mt-8 w-full">
           {t("spartan.startCircuit")}
@@ -108,9 +138,9 @@ export function SpartanRunner({ level }: { level: SpartanLevel }) {
         <p className="font-display italic text-bone-50 text-4xl">{t("spartan.completed")}</p>
         <div className="rule my-8 max-w-[12rem] mx-auto" aria-hidden />
         <p className="text-sm text-bone-300">
-          {cfg.sets} rondas · {SPARTAN_CIRCUIT.length} ejercicios cada una
+          {fmt(t("spartan.doneSummary"), { rounds: cfg.sets, n: SPARTAN_CIRCUIT.length })}
         </p>
-        <p className="text-xs text-bone-400 mt-1">Sesión registrada · hidrátate</p>
+        <p className="text-xs text-bone-400 mt-1">{t("spartan.sessionLogged")}</p>
         <button onClick={reset} className="btn btn-secondary mt-8 w-full">
           {t("spartan.anotherRound")}
         </button>
@@ -129,7 +159,27 @@ export function SpartanRunner({ level }: { level: SpartanLevel }) {
   const nextEx = nextExIndex !== null ? SPARTAN_CIRCUIT[nextExIndex] : null;
 
   return (
-    <div>
+    <Portal>
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-ink-950">
+    <div className="mx-auto flex min-h-full max-w-md flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
+      {/* Progreso por ejercicio de la ronda */}
+      <div className="mb-3 flex gap-[3px]" aria-hidden>
+        {SPARTAN_CIRCUIT.map((e, i) => (
+          <div key={e.index} className="h-1 flex-1 overflow-hidden rounded-full bg-ink-800">
+            <div
+              className="h-full bg-sage-300"
+              style={{
+                width:
+                  i < state.exIndex || isRest
+                    ? "100%"
+                    : i === state.exIndex
+                      ? `${progress}%`
+                      : "0%",
+              }}
+            />
+          </div>
+        ))}
+      </div>
       {/* Cabecera de ronda */}
       <div className="flex items-baseline justify-between mb-6">
         <span className="eyebrow text-bone-300">
@@ -189,10 +239,14 @@ export function SpartanRunner({ level }: { level: SpartanLevel }) {
       </div>
 
       {/* Siguiente */}
-      {!isRest && nextEx && (
-        <p className="text-center text-xs text-bone-400 mt-3 font-mono uppercase tracking-widest">
-          {t("spartan.next")} · {nextEx.name}
-        </p>
+      <div className="flex-1" />
+      {!isRest && (
+        <div className="mt-6 flex items-center gap-3 rounded-xl border border-ink-800 bg-ink-900 px-4 py-3">
+          <span className="eyebrow text-bone-400">{t("spartan.next")}</span>
+          <span className="flex-1 text-sm text-bone-50">
+            {nextEx ? nextEx.name : state.setIndex < cfg.sets - 1 ? t("spartan.rest") : t("spartan.completed")}
+          </span>
+        </div>
       )}
       {isRest && (
         <p className="text-center text-xs text-bone-400 mt-3 font-mono uppercase tracking-widest">
@@ -201,21 +255,23 @@ export function SpartanRunner({ level }: { level: SpartanLevel }) {
       )}
 
       {/* Controles */}
-      <div className="flex gap-2 mt-10">
+      <div className="mt-4 grid grid-cols-[1fr_1fr_auto] gap-2">
         <button
           onClick={() => setPaused((p) => !p)}
-          className="btn btn-secondary flex-1"
+          className="btn btn-primary min-h-14"
         >
           {paused ? t("spartan.resume") : t("spartan.pause")}
         </button>
-        <button onClick={skip} className="btn btn-ghost flex-1">
-          Saltar →
+        <button onClick={skip} className="btn btn-secondary min-h-14">
+          {t("spartan.skip")} →
         </button>
-        <button onClick={reset} className="btn btn-ghost">
+        <button onClick={reset} aria-label={t("a11y.close")} className="btn btn-ghost min-h-14 min-w-14">
           ×
         </button>
       </div>
     </div>
+    </div>
+    </Portal>
   );
 }
 

@@ -23,6 +23,7 @@ import type { Meal, WeekDay } from "@/lib/types";
 
 export function DietToday() {
   const td = useTData();
+  const t = useT();
   const [today, setToday] = useState<WeekDay | null>(null);
   const [iso, setIso] = useState<string>("");
   const [variant, setVariant] = useState(0);
@@ -49,7 +50,7 @@ export function DietToday() {
   if (!today || !iso) {
     return (
       <Card className="mx-5">
-        <p className="text-bone-400 text-sm">Cargando dieta…</p>
+        <p className="text-bone-400 text-sm">{t("diet.loading")}</p>
       </Card>
     );
   }
@@ -60,7 +61,7 @@ export function DietToday() {
   return (
     <section className="px-5 py-2">
       <div className="flex items-baseline justify-between mb-1">
-        <p className="eyebrow text-bone-300">Dieta de hoy · 5 comidas + batidos</p>
+        <p className="eyebrow text-bone-300">{t("home.dietToday")}</p>
         <span className="font-mono text-[10px] text-bone-400">
           {meals.length} tomas
         </span>
@@ -85,11 +86,11 @@ export function DietToday() {
         {fuel && (
           <div className="mt-3 space-y-1.5 animate-fade-up">
             <p className="text-[12px] text-bone-200 leading-snug">
-              <span className="text-terra-300 font-medium">Antes · </span>
+              <span className="text-terra-300 font-medium">{t("diet.before")} · </span>
               {fuel.pre}
             </p>
             <p className="text-[12px] text-bone-200 leading-snug">
-              <span className="text-sage-300 font-medium">Después · </span>
+              <span className="text-sage-300 font-medium">{t("diet.after")} · </span>
               {fuel.post}
             </p>
             <p className="text-[11px] text-bone-400 italic leading-snug pt-0.5">
@@ -189,7 +190,7 @@ function MealRow({ meal, iso }: { meal: Meal; iso: string }) {
               <div className="mt-3 flex items-center gap-2">
                 <button
                   onClick={() => setMealStatus(iso, meal.slot, "done")}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-mono tracking-wide transition-colors ${
+                  className={`hit inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11px] font-mono tracking-wide transition-colors ${
                     status === "done"
                       ? "border-sage-400 text-sage-300 bg-sage-900/30"
                       : "border-ink-700 text-bone-400 hover:border-sage-400 hover:text-sage-300"
@@ -200,7 +201,7 @@ function MealRow({ meal, iso }: { meal: Meal; iso: string }) {
                 </button>
                 <button
                   onClick={() => setMealStatus(iso, meal.slot, "skipped")}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-mono tracking-wide transition-colors ${
+                  className={`hit inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11px] font-mono tracking-wide transition-colors ${
                     status === "skipped"
                       ? "border-clay-400 text-clay-400 bg-clay-400/10"
                       : "border-ink-700 text-bone-400 hover:border-clay-400 hover:text-clay-400"

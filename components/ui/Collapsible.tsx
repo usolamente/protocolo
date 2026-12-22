@@ -58,7 +58,7 @@ export function Collapsible({
         <svg
           viewBox="0 0 24 24"
           className={cn(
-            "w-5 h-5 text-bone-400 transition-transform shrink-0",
+            "w-5 h-5 text-bone-400 transition-transform duration-200 shrink-0",
             open && "rotate-180",
           )}
           fill="none"
